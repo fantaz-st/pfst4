@@ -37,12 +37,19 @@ export async function getQuickStats(language) {
   const table = findConsultationsTable(page?.nodeByUri?.blocks ?? []);
   let consultationsByDay = null;
   if (table) {
-    consultationsByDay = [0, 0, 0, 0, 0];
-    parseConsultations(table.attributes).forEach((entry) =>
-      entry.slots.forEach((slot) => {
-        consultationsByDay[slot.day] += 1;
-      }),
-    );
+    // Decorative count: a table the parser can't read hides it instead of
+    // taking the homepage down with it.
+    try {
+      const byDay = [0, 0, 0, 0, 0];
+      parseConsultations(table.attributes).forEach((entry) =>
+        entry.slots.forEach((slot) => {
+          byDay[slot.day] += 1;
+        }),
+      );
+      consultationsByDay = byDay;
+    } catch (error) {
+      console.error("quickStats: could not parse the konzultacije table", error);
+    }
   }
 
   return { consultationsByDay, latestTender: tenders?.posts?.nodes?.[0]?.date ?? null };

@@ -57,7 +57,10 @@ export function parseConsultations({ headers = [], rows = [] } = {}) {
 
   return rows
     .map((row) => {
-      const cells = row.map(toText);
+      // Pad to the 7 columns both layouts read: editors merge cells (a
+      // "prema dogovoru" row is often name + one colspan cell), and a missing
+      // cell must read as empty, not undefined.
+      const cells = Array.from({ length: Math.max(row.length, 7) }, (_, index) => toText(row[index]));
       const name = cells[0];
       if (!name) return null;
       const whole = row.join(" ");
