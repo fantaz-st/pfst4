@@ -251,6 +251,12 @@
   display: none;
 }
 
+/* Outside the ≤720px query too: next/image `fill` checks the parent's
+   position even while the list is hidden. */
+.rowThumb {
+  position: relative;
+}
+
 @media (max-width: 720px) {
   .quick {
     padding-block: var(--space-24);

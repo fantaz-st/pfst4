@@ -142,7 +142,7 @@ export default function HomeHeroCards({ copy, language, stats = {} }) {
 
         {/* 5 · Training centre */}
         <Link href={cards.training.href} className={`${styles.card} ${styles.training}`} data-hero-fade>
-          <Image src="/images/trening centar PFST 2.webp" alt="" fill sizes="270px" className={styles.photo} style={{ objectPosition: "50% 30%" }} />
+          <Image src="/images/trening centar PFST 2.webp" alt="" fill sizes="270px" loading="eager" className={styles.photo} style={{ objectPosition: "50% 30%" }} />
           <span className={styles.trainingShade} aria-hidden="true" />
           <span className={styles.trainingText}>{cards.training.text}</span>
           <span className={styles.trainingBar}>
