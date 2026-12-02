@@ -95,6 +95,10 @@
   color: var(--color-surface);
 }
 
+.helpFull {
+  grid-column: span 3;
+}
+
 .flags {
   position: absolute;
   top: 0;
@@ -149,6 +153,11 @@
 @media (max-width: 1080px) {
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Two columns: span 2 is already the full row. */
+  .helpFull {
+    grid-column: span 2;
   }
 }
 

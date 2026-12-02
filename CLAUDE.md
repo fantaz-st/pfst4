@@ -86,7 +86,8 @@ The rules:
 - **`"use client"` is the exception.** Expected client components: the
   header's menus (mega menu, mobile menu, floating nav), search, news
   filters and "load more", the Lenis provider, and components that exist
-  to animate something; also the gallery viewer, the Konzultacije filter,
+  to animate something; also the gallery viewer, the Konzultacije and
+  Ispitni rokovi filters,
   the Raspored controls and export, cookie consent, and the
   `features/personal/` recorders. Nothing else without a reason. Block
   renderers are Server Components — a block that needs interaction hands
@@ -137,6 +138,12 @@ not provide on its own:
 - `core/table` — adds `headers[]`, `rows[][]`, `caption`, `fixed`
   (`has-fixed-layout`). `headers` is an empty array when the table has no
   `thead`; the renderer must handle that.
+
+A fourth filter (priority 99, all blocks) repairs diacritics in string
+attributes that arrive as UTF-8 read as ISO-8859-1 ("Ä" for "č") — the
+blocks plugin does this to `core/image` alt and `core/button` text. Any
+`loadHTML()` in the mu-plugin must be prefixed with
+`<?xml encoding="utf-8" ?>`, or the same corruption happens there.
 
 Block HTML is sanitized before rendering. Keep `isomorphic-dompurify` in
 the pipeline.
@@ -204,6 +211,15 @@ Each block has `name`, `attributes`, `dynamicContent` (rendered HTML) and
   CSS class) renders as the searchable Konzultacije list instead of a table
   (`features/consultations/consultations.js` parses both the clean and the Excel-export column
   layouts).
+- **`core/table` with the class `ispitni-rokovi`** renders as the
+  filterable exam schedule (`features/exams/`): level → semester →
+  programme, an exam-period switcher, search across everything. The table
+  is the office's spreadsheet ("UKUPNO" sheet) pasted in; `exams.js` finds
+  columns by header text (header section or first row), reads dates as
+  `4.2.2027.`, ISO or Excel serials, and merges the sheet's per-programme
+  and per-lecturer duplicate rows. A table it can't read stays a plain
+  table. The homepage "Ispitni rokovi" card reads the same table
+  (`quickStats` → `UpcomingExams`, upcoming termini picked in the browser).
 - **`core/gallery`** — the image inner blocks become a mosaic that opens
   PhotoSwipe; images without width/height are skipped.
 
@@ -352,8 +368,10 @@ Sceduly REST API (`lib/sceduly.js`, server only; pure helpers and
 never mismatches). Nothing in it leaves the browser.
 
 - Always kept (explicit choices): the consent itself, the last Raspored
-  selection ("Moj raspored" — opening Raspored without a selection goes
-  back to it), starred lecturers in Konzultacije.
+  programme timetable ("Moj raspored" — opening Raspored without a
+  selection goes back to it; lecturer and room views are not saved),
+  starred lecturers in Konzultacije, the level / semester / programme
+  picked in Ispitni rokovi.
 - Only with consent: recent searches and recently visited pages
   ("Povijest pregledavanja"). Withdrawing consent clears them.
 - Vercel Analytics loads only with "Analitika" consent; `/preview` and

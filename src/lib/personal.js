@@ -7,6 +7,8 @@ import { useMemo, useSyncExternalStore } from "react";
  * - timetable: the last Raspored selection (programme + year, lecturer or
  *   room) — the visitor's own choice, always kept
  * - starred: lecturers starred in Konzultacije — also an explicit choice
+ * - exams: the level / semester / programme picked in Ispitni rokovi —
+ *   an explicit choice, always kept
  * - searches, recent: recent searches and visited pages — browsing
  *   history, kept only when the visitor allowed it in the cookie settings
  * - consent: those cookie settings
@@ -22,6 +24,7 @@ export const KEYS = {
   consent: "consent",
   timetable: "timetable",
   starred: "starred",
+  exams: "exams",
   searches: "searches",
   recent: "recent",
 };
@@ -131,8 +134,25 @@ export function rememberVisit({ uri, title }) {
 
 // ---- Timetable + starred lecturers (explicit choices) ----------------------
 
+// Only a programme timetable (studij + godina) is "Moj raspored". Lecturer
+// and room views — e.g. opened from Konzultacije — are lookups, not the
+// visitor's own timetable, so they are neither saved nor shown.
+const isProgramQuery = (query) => typeof query === "string" && new URLSearchParams(query).has("studij");
+
 export function rememberTimetable({ query, label }) {
-  if (query) write(KEYS.timetable, { query, label });
+  if (isProgramQuery(query)) write(KEYS.timetable, { query, label });
+}
+
+// The saved timetable, or null (also for a lecturer/room view stored by an
+// older version of the site).
+export function savedTimetable(saved) {
+  return saved && isProgramQuery(saved.query) ? saved : null;
+}
+
+// Ispitni rokovi: { level, semester, programme } — the filters the visitor
+// picked, so the page reopens on their own exams.
+export function rememberExams(selection) {
+  write(KEYS.exams, selection);
 }
 
 export function toggleStarred(name) {

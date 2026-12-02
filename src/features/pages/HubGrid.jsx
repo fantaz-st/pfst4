@@ -23,7 +23,9 @@ export default function HubGrid({ pages, language = "hr" }) {
         <span className={styles.count}>{copy.pageCount(pages.length)}</span>
       </div>
       <PageCards pages={pages}>
-        <div className={styles.help}>
+        {/* Full width when the cards fill whole rows (3, 6 …); otherwise
+            two columns — next to one card, or under a row of two. */}
+        <div className={`${styles.help} ${pages.length % 3 === 0 ? styles.helpFull : ""}`}>
           <div className={styles.flags} aria-hidden="true" />
           <div className={styles.helpText}>
             <span className={styles.helpEyebrow}>{copy.helpEyebrow}</span>

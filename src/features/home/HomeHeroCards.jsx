@@ -9,6 +9,8 @@ import { TIMETABLE_SAMPLE } from "./timetableSample";
 import { QUICK_LINKS } from "./QuickLinks";
 import TimetableMarquee from "./TimetableMarquee";
 import ConsultationsToday from "./ConsultationsToday";
+import UpcomingExams from "./UpcomingExams";
+import { formatDate } from "@/lib/format";
 import styles from "./HomeHeroCards.module.css";
 
 /**
@@ -24,7 +26,8 @@ import styles from "./HomeHeroCards.module.css";
  *
  * The timetable card is the quick-links "Raspored nastave" tile (same link,
  * same timetable wall — decorative TIMETABLE_SAMPLE, Croatian only);
- * consultations show today's live count.
+ * consultations show today's live count; exam periods list the next
+ * termini from the Ispitni rokovi table (quickStats → UpcomingExams).
  */
 
 function Flag({ design }) {
@@ -123,21 +126,25 @@ export default function HomeHeroCards({ copy, language, stats = {} }) {
             </span>
             <span className={styles.examsTitle}>
               {cards.exams.title}
-              <span className={styles.examsMeta}>{cards.exams.meta}</span>
+              {stats.examsModified && (
+                <span className={styles.examsMeta}>
+                  {cards.exams.modified} <span className="num">{formatDate(stats.examsModified, language)}</span>
+                </span>
+              )}
             </span>
           </span>
-          <span className={styles.examsLabel}>{cards.exams.upcoming}</span>
-          <span className={styles.terms}>
-            {cards.exams.terms.map((term) => (
-              <span key={`${term.month}-${term.detail}`} className={styles.term}>
-                <span className={styles.termMonth}>{term.month}</span>
-                <span className={styles.termText}>
-                  {term.title}
-                  <span className={styles.termDetail}>{term.detail}</span>
-                </span>
-              </span>
-            ))}
-          </span>
+          <UpcomingExams
+            terms={stats.examTerms}
+            label={cards.exams.upcoming}
+            classNames={{
+              label: styles.examsLabel,
+              list: styles.terms,
+              term: styles.term,
+              month: styles.termMonth,
+              text: styles.termText,
+              detail: styles.termDetail,
+            }}
+          />
         </Link>
 
         {/* 5 · Training centre */}

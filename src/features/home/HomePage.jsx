@@ -35,13 +35,9 @@ const COPY = {
       consultations: { title: "Konzultacije", text: "Uvijek znaš tko je danas na konzultacijama", href: "/nastava/studiranje/konzultacije" },
       exams: {
         title: "Ispitni rokovi",
-        meta: "izmijenjeno 12. 11. 2026.",
+        modified: "izmijenjeno",
         upcoming: "Nadolazeći rokovi",
         href: "/nastava/studiranje/ispitni-rokovi",
-        terms: [
-          { month: "SIJ", title: "Zimski rok", detail: "1. termin" },
-          { month: "VELJ", title: "Zimski rok", detail: "2. termin" },
-        ],
       },
       training: { title: "Trening centar", text: "Simulatori i tečajevi za pomorce", href: "/edukacija-pomoraca/trening-centar" },
     },
@@ -144,13 +140,10 @@ const COPY = {
       consultations: { title: "Office hours", text: "[CONSULTATIONS TEXT — TO BE PROVIDED]", href: "/en/faculty/student-services" },
       exams: {
         title: "Exam periods",
-        meta: "[UPDATED — TO BE PROVIDED]",
+        // No English exam table: the card shows its title only.
+        modified: "updated",
         upcoming: "Upcoming periods",
         href: "/en/faculty/student-services",
-        terms: [
-          { month: "JAN", title: "Winter period", detail: "1st session" },
-          { month: "FEB", title: "Winter period", detail: "2nd session" },
-        ],
       },
       training: { title: "Training centre", text: "Simulators and seafarer courses", href: "/en/seafarer-education/training-center" },
     },
