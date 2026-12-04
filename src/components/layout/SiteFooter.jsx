@@ -5,7 +5,14 @@ import SplitReveal from "@/components/motion/SplitReveal";
 import { getChromeCopy } from "@/lib/i18n/chromeCopy";
 import { ENROLL_URL, getSiteLinks } from "@/lib/i18n/siteLinks";
 import CookieSettingsButton from "@/features/consent/CookieSettingsButton";
+import { ButtonBadge } from "@/components/ui/ButtonAccessories";
+import { formatDate } from "@/lib/format";
 import styles from "./SiteFooter.module.css";
+
+// Enrolment deadline shown as a badge on "Upiši se" ("do 15. 07. 2027."),
+// as an ISO date, e.g. "2027-07-15". null = plain button.
+// TODO: set for each enrolment round, back to null when it closes.
+const ENROLL_DEADLINE = null;
 
 function LinkList({ links }) {
   return links.map((link) =>
@@ -22,6 +29,7 @@ function LinkList({ links }) {
 export default function SiteFooter({ language = "hr" }) {
   const copy = getChromeCopy(language);
   const { footer } = getSiteLinks(language);
+  const deadline = ENROLL_DEADLINE ? copy.enrollUntil(formatDate(ENROLL_DEADLINE, language)) : null;
   const columns = [
     { label: copy.footerAddress, content: footer.address.map((line) => <span key={line}>{line}</span>) },
     { label: copy.footerContact, content: <LinkList links={footer.contact} /> },
@@ -35,7 +43,7 @@ export default function SiteFooter({ language = "hr" }) {
         <div className={styles.wrap}>
           <div className={styles.top}>
             <Brand language={language} size="l" />
-            <Button href={ENROLL_URL} variant="white">
+            <Button href={ENROLL_URL} variant="white" accessory={deadline && <ButtonBadge>{deadline}</ButtonBadge>} accessoryLabel={deadline}>
               {copy.enroll}
             </Button>
           </div>

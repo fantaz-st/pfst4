@@ -5,12 +5,20 @@ import Photo from "@/components/ui/Photo";
 import Chip from "@/components/ui/Chip";
 import Icon from "@/components/ui/Icon";
 import ArrowCircle from "@/components/ui/ArrowCircle";
+import Button from "@/components/ui/Button";
+import { ButtonThumbs } from "@/components/ui/ButtonAccessories";
 import styles from "./FeaturedNews.module.css";
 import NewsSlider, { NewsSliderControls, NewsSliderViewport } from "./NewsSlider";
 
 export default function FeaturedNews({ copy, language, posts, featuredSlug }) {
   const archive = NEWS_ARCHIVE_URI[language];
   const [lead, ...rest] = posts;
+  // Photos of the first three posts on "Sve novosti" (decorative).
+  const thumbs = posts
+    .map((post) => post.featuredImage?.node)
+    .filter((image) => image?.sourceUrl)
+    .slice(0, 3)
+    .map((image) => ({ src: image.sourceUrl, alt: "" }));
 
   const head = (controls) => (
     <div className={`${styles.wrap} ${styles.highlightsHead}`}>
@@ -21,9 +29,9 @@ export default function FeaturedNews({ copy, language, posts, featuredSlug }) {
       </div>
       <div className={styles.highlightsActions}>
         {controls}
-        {/* <Button href={archive} variant="primary">
+        <Button href={archive} variant="primary" accessory={thumbs.length >= 2 && <ButtonThumbs images={thumbs} />}>
           {copy.allNews}
-        </Button> */}
+        </Button>
       </div>
     </div>
   );

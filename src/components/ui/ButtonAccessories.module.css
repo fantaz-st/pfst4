@@ -1,0 +1,204 @@
+/* Accessories inside <Button accessory>. The button carries
+   data-accessory="dark" (modra) or "light" (white); its hover and focus
+   drive the motion. Geometry is the component's own (literal px). */
+
+.thumb,
+.badge,
+.face,
+.code {
+  transition:
+    transform var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out);
+}
+
+/* ---- Thumbs: overlapping photos, fanned on hover ---- */
+.thumbs {
+  display: inline-flex;
+  align-items: center;
+  padding-right: var(--space-1);
+}
+
+.thumb {
+  width: 46px;
+  height: 36px;
+  border: 2px solid var(--color-surface);
+  border-radius: 9px;
+  object-fit: cover;
+  background: var(--color-deep);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.thumb + .thumb {
+  margin-left: -22px;
+}
+
+.thumb:nth-child(1) {
+  transform: rotate(-9deg);
+}
+
+.thumb:nth-child(2) {
+  transform: rotate(3deg);
+}
+
+.thumb:nth-child(3) {
+  transform: rotate(11deg);
+}
+
+[data-accessory]:is(:hover, :focus-visible) .thumb:nth-child(1) {
+  transform: rotate(-16deg) translate(-6px, -3px);
+}
+
+[data-accessory]:is(:hover, :focus-visible) .thumb:nth-child(2) {
+  transform: rotate(2deg) translateY(-5px);
+}
+
+[data-accessory]:is(:hover, :focus-visible) .thumb:nth-child(3) {
+  transform: rotate(16deg) translate(6px, -2px);
+}
+
+/* ---- Badge ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+[data-accessory="dark"] .badge {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+[data-accessory="light"] .badge {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--color-accent);
+}
+
+[data-accessory]:is(:hover, :focus-visible) .badge {
+  transform: translateX(3px);
+}
+
+[data-accessory="dark"]:is(:hover, :focus-visible) .badge {
+  background-color: var(--tint-plava-3);
+}
+
+/* ---- Faces: initial circles, cut out of the button's background ---- */
+.faces {
+  display: inline-flex;
+  align-items: center;
+}
+
+.face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--r-pill);
+  background-color: var(--tint-plava-1);
+  color: var(--color-text);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+[data-accessory="light"] .face {
+  border-color: var(--color-surface);
+}
+
+.face + .face {
+  margin-left: -12px;
+}
+
+.face:nth-child(3n + 2) {
+  background-color: var(--tint-plava-2);
+}
+
+.face:nth-child(3n + 3) {
+  background-color: var(--tint-modra-1);
+}
+
+/* Text on plava is modra (STYLEGUIDE §2). */
+.face.faceMore {
+  background-color: var(--color-accent);
+}
+
+[data-accessory]:is(:hover, :focus-visible) .face:nth-child(1) {
+  transform: translateX(-6px);
+}
+
+[data-accessory]:is(:hover, :focus-visible) .face:nth-child(2) {
+  transform: translateX(-2px);
+}
+
+[data-accessory]:is(:hover, :focus-visible) .face:nth-child(3) {
+  transform: translateX(2px);
+}
+
+[data-accessory]:is(:hover, :focus-visible) .face:nth-child(4) {
+  transform: translateX(6px);
+}
+
+/* ---- Codes: course-code chips, lifting one after another ---- */
+.codes {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.code {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--r-mini);
+  font-size: var(--fs-meta);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+[data-accessory="dark"] .code {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+[data-accessory="light"] .code {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.code:nth-child(2) {
+  transition-delay: 40ms;
+}
+
+.code:nth-child(3) {
+  transition-delay: 80ms;
+}
+
+[data-accessory]:is(:hover, :focus-visible) .code {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb,
+  .badge,
+  .face,
+  .code {
+    transition: none;
+  }
+}

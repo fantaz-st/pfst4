@@ -26,12 +26,12 @@ const COPY = {
     heroLead: "Više od 65 godina tradicije u obuci, podučavanju i prenošenju znanja budućim pomorcima i inženjerima.",
     // Chips floating over the home hero's photo fan.
     heroYears: { value: "65+", label: "godina tradicije", detail: "od obuke do diplome" },
-    heroStudies: { value: "4", label: "prijediplomska studija", detail: "nautika · stroj · ETI · menadžment" },
+    heroStudies: { value: "5", label: "prijediplomskih studija", detail: "nautika · stroj · ETI · menadžment · jahte" },
     // Card row of the hero version 2 (HomeHeroCards); its timetable card
     // is the first quick link (QuickLinks.jsx).
     heroCards: {
       admissions: { title: "Upisi", href: "/nastava/upisi" },
-      studiesNote: "4 prijediplomska studija",
+      studiesNote: "5 prijediplomskih studija",
       consultations: { title: "Konzultacije", text: "Uvijek znaš tko je danas na konzultacijama", href: "/nastava/studiranje/konzultacije" },
       exams: {
         title: "Ispitni rokovi",
@@ -105,6 +105,15 @@ const COPY = {
         description: "Upravljanje lukama, brodarskim tvrtkama i logistikom - poslovna znanja za pomorsko gospodarstvo.",
         src: "/images/studies-banners/luka split PFST.webp",
       },
+      {
+        // TODO: confirm the page URI in WordPress.
+        title: "Pomorske tehnologije jahta i marina",
+        short: "Jahte i marine",
+        href: "/nastava/studiji/prijediplomski-studiji/pomorske-tehnologije-jahta-i-marina",
+        photo: "[FOTO: MARINA]",
+        description: "Za buduće zapovjednike jahti i stručnjake nautičkog turizma - rekreacijska plovidba, upravljanje marinama i mala brodogradnja.",
+        src: "/images/studies-banners/marina.webp",
+      },
     ],
     otherEyebrow: "Obavijesti",
     otherTitle: "Ostale novosti",
@@ -133,10 +142,10 @@ const COPY = {
     heroTitle: "[TITLE]",
     heroLead: "[FACULTY INTRODUCTION — TO BE PROVIDED]",
     heroYears: { value: "65+", label: "years of tradition", detail: "from training to diploma" },
-    heroStudies: { value: "4", label: "undergraduate programmes", detail: "nautical · engineering · ETI · management" },
+    heroStudies: { value: "5", label: "undergraduate programmes", detail: "nautical · engineering · ETI · management · yachts" },
     heroCards: {
       admissions: { title: "Admissions", href: "/en/studies" },
-      studiesNote: "4 undergraduate programmes",
+      studiesNote: "5 undergraduate programmes",
       consultations: { title: "Office hours", text: "[CONSULTATIONS TEXT — TO BE PROVIDED]", href: "/en/faculty/student-services" },
       exams: {
         title: "Exam periods",

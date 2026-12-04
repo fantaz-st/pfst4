@@ -150,3 +150,53 @@
 .white:focus-visible {
   outline-color: var(--color-surface);
 }
+
+/* ---- With an accessory (ButtonThumbs, ButtonBadge, ButtonFaces,
+   ButtonCodes): 64px, r18, modra (dark) or white (light). On hover a fine
+   dot texture lies over the background. ---- */
+.withAccessory {
+  height: 64px;
+  gap: var(--space-4);
+  padding: 0 10px 0 var(--space-6);
+  border-radius: 18px;
+  font-size: var(--fs-body-l);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  background-size: 7px 7px;
+}
+
+.accessory {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.dark {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--pfst-bijela) 16%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-deep) 50%, transparent),
+    0 12px 24px -10px color-mix(in srgb, var(--color-primary) 55%, transparent);
+}
+
+.dark:is(:hover, :focus-visible) {
+  background-image: radial-gradient(color-mix(in srgb, var(--pfst-bijela) 18%, transparent) 1px, transparent 1.5px);
+}
+
+.light {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow:
+    inset 0 -1px 0 color-mix(in srgb, var(--color-primary) 12%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--pfst-bijela) 60%, transparent);
+}
+
+.light:is(:hover, :focus-visible) {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-primary) 16%, transparent) 1px, transparent 1.5px);
+}
+
+/* The light version sits on modra (footer), like .white. */
+.light:focus-visible {
+  outline-color: var(--color-surface);
+}

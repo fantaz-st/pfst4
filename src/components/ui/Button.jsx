@@ -17,22 +17,30 @@ const SIZES = new Set(["l", "m", "s"]);
  *   for primary / white / accent; a button without it is a secondary
  *   action, which is how outline and glass are used.
  * - magnetic: follows the pointer on hover devices (§8).
+ * - accessory: a small extra on the right (ButtonThumbs, ButtonBadge,
+ *   ButtonFaces, ButtonCodes), hidden from assistive tech. It takes the
+ *   arrow's place and gives the button the 64px look: modra, or white for
+ *   variant="white". When it carries information, pass the same as text in
+ *   accessoryLabel so it is part of the accessible name.
  */
 export default function Button({
   href,
   variant = "primary",
   size = "l",
-  arrow = variant !== "outline" && variant !== "glass",
+  accessory,
+  accessoryLabel,
+  arrow = !accessory && variant !== "outline" && variant !== "glass",
   magnetic = false,
   className,
   children,
   ...rest
 }) {
+  const tone = variant === "white" ? "light" : "dark";
   const classes = [
     styles.button,
-    styles[VARIANTS.has(variant) ? variant : "primary"],
-    styles[SIZES.has(size) ? size : "l"],
-    arrow ? styles.withArrow : null,
+    ...(accessory
+      ? [styles.withAccessory, styles[tone]]
+      : [styles[VARIANTS.has(variant) ? variant : "primary"], styles[SIZES.has(size) ? size : "l"], arrow ? styles.withArrow : null]),
     className,
   ]
     .filter(Boolean)
@@ -40,8 +48,16 @@ export default function Button({
 
   const content = (
     <>
-      <span>{children}</span>
-      {arrow && (
+      <span>
+        {children}
+        {accessory && accessoryLabel && <span className="visually-hidden">{` (${accessoryLabel})`}</span>}
+      </span>
+      {accessory && (
+        <span className={styles.accessory} aria-hidden="true">
+          {accessory}
+        </span>
+      )}
+      {!accessory && arrow && (
         <span className={styles.arrow} aria-hidden="true">
           <Icon name="arrow" size={size === "s" ? 14 : 15} />
         </span>
@@ -49,21 +65,25 @@ export default function Button({
     </>
   );
 
+  // The accessory components style themselves from this attribute
+  // (dark / light, and the button's hover).
+  const attributes = accessory ? { "data-accessory": tone, ...rest } : rest;
+
   let element;
   if (href) {
     const external = /^(https?:)?\/\//.test(href) || href.startsWith("mailto:");
     element = external ? (
-      <a href={href} className={classes} {...rest}>
+      <a href={href} className={classes} {...attributes}>
         {content}
       </a>
     ) : (
-      <Link href={href} className={classes} {...rest}>
+      <Link href={href} className={classes} {...attributes}>
         {content}
       </Link>
     );
   } else {
     element = (
-      <button type="button" className={classes} {...rest}>
+      <button type="button" className={classes} {...attributes}>
         {content}
       </button>
     );
