@@ -7,7 +7,10 @@ import styles from "./PageTools.module.css";
 
 // Print and share (design/reference/page.html). Share uses the system share
 // sheet where there is one, otherwise copies the link.
-export default function PageTools({ title, language = "hr" }) {
+// layout="post" (news posts): a column of two icon buttons beside the
+// article on desktop; at 1080px and below one labelled "Podijeli" button
+// (`label`) and no print.
+export default function PageTools({ title, language = "hr", layout, label }) {
   const copy = getChromeCopy(language);
   const [copied, setCopied] = useState(false);
 
@@ -31,17 +34,22 @@ export default function PageTools({ title, language = "hr" }) {
   }
 
   return (
-    <span className={styles.tools}>
+    <span className={`${styles.tools} ${layout === "post" ? styles.post : ""}`}>
       <button
         type="button"
-        className={styles.tool}
+        className={`${styles.tool} ${styles.print}`}
         aria-label={copy.printPage}
         onClick={() => window.print()}
       >
         <Icon name="print" size={18} />
       </button>
-      <button type="button" className={styles.tool} aria-label={copy.sharePage} onClick={share}>
+      <button type="button" className={`${styles.tool} ${styles.share}`} aria-label={copy.sharePage} onClick={share}>
         <Icon name="share" size={18} />
+        {label && (
+          <span className={styles.label} aria-hidden="true">
+            {label}
+          </span>
+        )}
       </button>
       <span className={styles.status} role="status">
         {copied ? copy.linkCopied : ""}

@@ -52,3 +52,12 @@
 .current {
   color: var(--color-surface);
 }
+
+/* Plain: no pill, straight on the photo (news posts). */
+.plain {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

@@ -53,11 +53,28 @@
   letter-spacing: var(--ls-hero);
 }
 
-/* News titles run long: the H2 scale keeps them to a few lines. */
+/* News titles run long: smaller than the page scale, and smaller again
+   on phones (28px), where a 100-character title used to take ten lines.
+   .postLong is for titles over 90 characters. */
 .post {
-  max-width: 24ch;
-  font-size: var(--fs-h2);
-  line-height: 0.95;
+  max-width: 26ch;
+  font-size: clamp(28px, 3.6vw + 8px, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.postLong {
+  max-width: 32ch;
+  font-size: clamp(24px, 2.6vw + 10px, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+/* Date · author · reading time, under a post title. */
+.meta {
+  color: color-mix(in srgb, var(--pfst-bijela) 85%, transparent);
+  font-size: var(--fs-meta);
+  font-weight: 500;
 }
 
 .lead {

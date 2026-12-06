@@ -4,7 +4,6 @@ import BlockRenderer from "@/components/blocks/BlockRenderer";
 import PageHero from "@/components/layout/PageHero";
 import Button from "@/components/ui/Button";
 import Chip from "@/components/ui/Chip";
-import Icon from "@/components/ui/Icon";
 import NewsCard from "@/features/news/NewsCard";
 import RecordVisit from "@/features/personal/RecordVisit";
 import { getGoalIcon, sortByGoalNumber } from "@/features/news/ciljevi";
@@ -59,13 +58,12 @@ function getManualExcerpt(node) {
   return node.excerpt;
 }
 
-function RailGroup({ label, children }) {
-  return (
-    <div className={styles.railGroup}>
-      <span className={styles.railLabel}>{label}</span>
-      {children}
-    </div>
-  );
+// WordPress account names that aren't a person ("admin" and the like):
+// those posts show no author.
+function getAuthorName(node) {
+  const name = node.author?.node?.name?.trim();
+  if (!name || /^(admin|administrator|urednik|editor|pfst|webmaster)$/i.test(name) || name.includes("@")) return null;
+  return name;
 }
 
 export default async function PostView({ node }) {
@@ -91,13 +89,17 @@ export default async function PostView({ node }) {
   const readingTime = getReadingTime(node.blocks);
   const coverImage = node.featuredImage?.node;
   const excerpt = getManualExcerpt(node);
+  const author = getAuthorName(node);
+  // The first category is already the last breadcrumb; the footer lists
+  // them only when there are more.
+  const showCategories = categories.length > 1;
 
   return (
     <>
       <div className={styles.progress} data-post-progress aria-hidden="true" />
       <RecordVisit uri={node.uri} title={node.title} />
-      {/* Same hero as inner pages: the featured image, or the flag wall
-          when there is none, with the title bottom-left. */}
+      {/* Same hero as inner pages (the featured image, or the flag wall when
+          there is none), with the crumbs, title and date bottom-left. */}
       <PageHero
         language={language}
         title={node.title}
@@ -105,82 +107,62 @@ export default async function PostView({ node }) {
         crumbs={categories[0] ? [{ label: copy.archiveTitle, uri: archiveUri }] : []}
         crumbCurrent={categories[0]?.name ?? copy.archiveTitle}
         image={coverImage}
+        meta={
+          <>
+            <time dateTime={node.date} className="num">
+              {formatDate(node.date, language)}
+            </time>
+            {author && ` · ${author}`} · {copy.readingTime(readingTime)}
+          </>
+        }
       />
 
       <div className={styles.main}>
-        <header className={styles.header}>
-          <div className={styles.meta} data-fade>
-            {categories[0] && (
-              <Link className={styles.category} href={`${archiveUri}?kategorija=${encodeURIComponent(categories[0].slug)}`}>
-                {categories[0].name}
-              </Link>
-            )}
-            <span className="num">
-              <time dateTime={node.date}>{formatDate(node.date, language)}</time> · {copy.readingTime(readingTime)}
-            </span>
-          </div>
-          {excerpt && (
-            <div className={styles.excerpt} data-fade>
-              {renderWpHtml(excerpt)}
-            </div>
-          )}
-          {coverImage?.caption && <div className={styles.caption}>{renderWpHtml(coverImage.caption)}</div>}
-        </header>
-
         <div className={styles.layout}>
-          <aside className={styles.rail} aria-label={copy.postDetails} data-fade>
-            <RailGroup label={copy.published}>
-              <span className={styles.railValue}>
-                <Icon name="calendar" size={17} />
-                <time dateTime={node.date} className="num">
-                  {formatDate(node.date, language)}
-                </time>
-              </span>
-            </RailGroup>
-            {node.author?.node?.name && (
-              <RailGroup label={copy.authorLabel}>
-                <span className={styles.railValue}>
-                  <Icon name="users" size={17} />
-                  {node.author.node.name}
-                </span>
-              </RailGroup>
-            )}
-            {categories.length > 0 && (
-              <RailGroup label={copy.categoriesLabel}>
-                <span className={styles.categoryList}>
-                  {categories.map((category) => (
-                    <Chip key={category.slug} tone="white" href={`${archiveUri}?kategorija=${encodeURIComponent(category.slug)}`}>
-                      {category.name}
-                    </Chip>
-                  ))}
-                </span>
-              </RailGroup>
-            )}
-            {goals.length > 0 && (
-              <RailGroup label={copy.goalsHeading}>
-                <span className={styles.goalList}>
-                  {goals.map((goal) => {
-                    const icon = getGoalIcon(goal.slug, language);
-                    return icon ? (
-                      <Link key={goal.slug} href={`${archiveUri}?cilj=${encodeURIComponent(goal.slug)}`} className={styles.goal} aria-label={copy.goalLink(goal.name)}>
-                        <Image src={icon} alt="" sizes="48px" />
-                      </Link>
-                    ) : null;
-                  })}
-                </span>
-              </RailGroup>
-            )}
-            <RailGroup label={copy.shareLabel}>
-              <PageTools title={node.title} language={language} />
-            </RailGroup>
-          </aside>
+          <div className={styles.tools} data-fade>
+            <PageTools title={node.title} language={language} layout="post" label={copy.shareLabel} />
+          </div>
 
           <article className={styles.article} data-post-article>
+            {coverImage?.caption && <div className={styles.caption}>{renderWpHtml(coverImage.caption)}</div>}
+            {excerpt && (
+              <div className={styles.excerpt} data-fade>
+                {renderWpHtml(excerpt)}
+              </div>
+            )}
             <div className={`${styles.prose} prose`}>
               <BlockRenderer blocks={node.blocks} language={language} />
             </div>
+
+            {(showCategories || goals.length > 0) && (
+              <footer className={styles.footer}>
+                {showCategories && (
+                  <div className={styles.footerRow}>
+                    <span className={styles.footerLabel}>{copy.categoriesLabel}</span>
+                    {categories.map((category) => (
+                      <Chip key={category.slug} tone="white" href={`${archiveUri}?kategorija=${encodeURIComponent(category.slug)}`}>
+                        {category.name}
+                      </Chip>
+                    ))}
+                  </div>
+                )}
+                {goals.length > 0 && (
+                  <div className={styles.footerRow}>
+                    <span className={styles.footerLabel}>{copy.goalsHeading}</span>
+                    {goals.map((goal) => {
+                      const icon = getGoalIcon(goal.slug, language);
+                      return icon ? (
+                        <Link key={goal.slug} href={`${archiveUri}?cilj=${encodeURIComponent(goal.slug)}`} className={styles.goal} aria-label={copy.goalLink(goal.name)}>
+                          <Image src={icon} alt="" sizes="48px" />
+                        </Link>
+                      ) : null;
+                    })}
+                  </div>
+                )}
+              </footer>
+            )}
           </article>
-          <div className={styles.railSpacer} aria-hidden="true" />
+          <div aria-hidden="true" />
         </div>
       </div>
 

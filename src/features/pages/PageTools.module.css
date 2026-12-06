@@ -33,6 +33,45 @@
   color: var(--color-text-muted);
 }
 
+/* Posts: icon column on desktop; one labelled share button below 1080px. */
+.label {
+  display: none;
+}
+
+.post {
+  flex-direction: column;
+}
+
+.post .status {
+  top: 50%;
+  right: auto;
+  left: 100%;
+  margin: 0 0 0 var(--space-3);
+  transform: translateY(-50%);
+}
+
+@media (max-width: 1080px) {
+  .post {
+    flex-direction: row;
+  }
+
+  .post .print {
+    display: none;
+  }
+
+  .post .share {
+    gap: var(--space-2);
+    width: auto;
+    padding: 0 18px;
+  }
+
+  .post .label {
+    display: inline;
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+}
+
 @media print {
   .tools {
     display: none;

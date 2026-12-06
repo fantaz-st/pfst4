@@ -12,6 +12,7 @@ import HomeNews from "./HomeNews";
 import CallsToAction from "./CallsToAction";
 import { TIMETABLE_SAMPLE } from "./timetableSample";
 import { getQuickStats } from "./quickStats";
+import FeaturedNews from "./FeaturedNews";
 
 const EMPTY_POSTS = { nodes: [] };
 
@@ -267,8 +268,8 @@ export default async function HomePage({ language }) {
       {/* <HomeHero copy={copy} language={language} /> */}
 
       <QuickLinks language={language} copy={copy} marquee={marquee} stats={quickStats} />
-      {/* <FeaturedNews copy={copy} language={language} posts={featuredPosts} featuredSlug={featuredSlug} /> */}
-      <FeaturedNewsGrid copy={copy} language={language} posts={featuredNodes} pageInfo={featuredPageInfo} />
+      <FeaturedNews copy={copy} language={language} posts={featuredPosts} featuredSlug={featuredSlug} />
+      {/* <FeaturedNewsGrid copy={copy} language={language} posts={featuredNodes} pageInfo={featuredPageInfo} /> */}
       <Statement copy={copy} language={language} />
       <StudyProgrammes copy={copy} language={language} />
       <HomeNews copy={copy} language={language} posts={rowPosts} featuredSlug={featuredSlug} />

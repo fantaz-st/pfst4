@@ -8,58 +8,29 @@
   background: var(--color-accent);
 }
 
-/* ---- Header: meta, excerpt and the photo credit, above rail + article.
-   The title and the featured image live in the hero (PageHero). ---- */
-/* 996px = rail (220) + gap (56) + article (720), so it lines up with both. */
-.header {
-  display: flex;
-  max-width: 996px;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-6);
-  margin-bottom: var(--space-16);
+/* ---- Body: share/print beside a 720px article (desktop), above it
+   (1080px and below). Date, author and reading time are in the hero. ---- */
+.main {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-16) var(--gutter) var(--space-24);
 }
 
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-  color: var(--color-text-muted);
-  font-size: 14px;
-  font-weight: 500;
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 720px) minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
 }
 
-.category {
-  display: inline-flex;
-  align-items: center;
-  min-height: 30px;
-  padding: 0 13px;
-  border-radius: var(--r-pill);
-  background: var(--color-accent);
-  color: var(--color-text);
-  font-size: var(--fs-chip);
-  font-weight: 600;
-  transition: background var(--dur-hover) var(--ease-out);
-}
-
-.category:hover {
-  background: var(--color-accent-hover);
-  color: var(--color-text);
-}
-
-.excerpt {
-  max-width: 52ch;
-  color: var(--color-text-muted);
-  font-size: 19px;
-  line-height: 1.55;
-}
-
-.excerpt :global(p) {
-  margin: 0;
+.tools {
+  position: sticky;
+  top: 104px;
+  justify-self: end;
 }
 
 .caption {
+  margin-bottom: var(--space-6);
   color: var(--color-text-muted);
   font-size: var(--fs-small);
   line-height: 1.5;
@@ -69,63 +40,42 @@
   margin: 0;
 }
 
-/* ---- Body ---- */
-.main {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 56px var(--gutter) var(--space-24);
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 720px) minmax(0, 1fr);
-  gap: 56px;
-  align-items: start;
-}
-
-.rail {
-  position: sticky;
-  top: 104px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
-.railGroup {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-}
-
-.railLabel {
-  color: var(--color-text-muted);
-  font-size: var(--fs-micro);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.railValue {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
+/* The editor's summary: the first, larger paragraph of the article. */
+.excerpt {
+  margin-bottom: var(--space-8);
   color: var(--color-text);
-  font-size: var(--fs-small);
+  font-size: var(--fs-title-m);
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
 }
 
-.railValue svg {
-  flex: none;
-  color: var(--color-accent);
+.excerpt :global(p) {
+  margin: 0;
 }
 
-.categoryList,
-.goalList {
+/* Extra categories and SDG icons, after the text — only when there are any. */
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-12);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-line);
+}
+
+.footerRow {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
+}
+
+.footerLabel {
+  margin-right: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  font-weight: 500;
 }
 
 .goal {
@@ -263,15 +213,13 @@
     gap: var(--space-8);
   }
 
-  .rail {
-    position: static;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: var(--space-6) var(--space-8);
+  .layout > :last-child {
+    display: none;
   }
 
-  .railSpacer {
-    display: none;
+  .tools {
+    position: static;
+    justify-self: start;
   }
 
   .article {
@@ -284,21 +232,16 @@
 }
 
 @media (max-width: 720px) {
-  .header {
-    gap: var(--space-4);
-    margin-bottom: var(--space-10);
-  }
-
   .excerpt {
     font-size: var(--fs-body-l);
   }
 
   .main {
-    padding: 40px 20px var(--space-16);
+    padding: var(--space-8) 20px var(--space-16);
   }
 
-  .rail {
-    gap: var(--space-4) var(--space-6);
+  .layout {
+    gap: var(--space-6);
   }
 
   .prose > :global(p:first-of-type) {
@@ -318,8 +261,20 @@
     padding-left: 20px;
   }
 
+  /* Related news: a sideways row instead of three stacked cards. */
   .related {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    gap: var(--space-3);
+    margin-right: -20px;
+    padding-right: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .related > li {
+    flex: 0 0 min(280px, 78vw);
+    scroll-snap-align: start;
   }
 }
 

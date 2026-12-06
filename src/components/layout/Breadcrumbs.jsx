@@ -6,15 +6,16 @@ import styles from "./Breadcrumbs.module.css";
 
 /**
  * Breadcrumbs in the page hero (design/reference/page.html): a glass pill,
- * home icon, ancestors, current page.
+ * home icon, ancestors, current page. `plain` drops the pill (news posts,
+ * where the crumbs sit right above the title).
  *
- * @param {{ items: { label: string, uri: string }[], current: string, language?: string }} props
+ * @param {{ items: { label: string, uri: string }[], current: string, language?: string, plain?: boolean }} props
  */
-export default function Breadcrumbs({ items = [], current, language = "hr" }) {
+export default function Breadcrumbs({ items = [], current, language = "hr", plain = false }) {
   const copy = getChromeCopy(language);
 
   return (
-    <nav className={styles.crumbs} aria-label={copy.breadcrumbsLabel} data-hero-fade>
+    <nav className={`${styles.crumbs} ${plain ? styles.plain : ""}`} aria-label={copy.breadcrumbsLabel} data-hero-fade>
       <ol className={styles.list} role="list">
         <li>
           <Link
