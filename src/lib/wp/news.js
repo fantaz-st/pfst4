@@ -11,6 +11,11 @@ import { FEATURED_CATEGORY_SLUG, getPostCategories } from "@/lib/posts";
 // Re-exported for server code that already imports them from here.
 export { FEATURED_CATEGORY_SLUG, getPostCategories, getFallbackCategoryLabel } from "@/lib/posts";
 
+// Featured posts per page of the homepage grid (5 columns × 3): the
+// homepage's first page (features/home/HomePage) and each "load more"
+// (loadMoreFeatured in lib/wp/actions.js).
+export const FEATURED_GRID_SIZE = 15;
+
 export async function getNewsTaxonomies(
   language = DEFAULT_LANGUAGE,
   featuredSlug = FEATURED_CATEGORY_SLUG,

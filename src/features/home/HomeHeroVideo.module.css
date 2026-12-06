@@ -1,0 +1,103 @@
+/* Latest featured post: glass card, top right (Hero content's first child). */
+.latest {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 380px;
+  padding: 10px 18px 10px 10px;
+  border-radius: var(--r-panel);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: var(--color-surface);
+}
+
+.latestThumb {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: var(--r-mini);
+}
+
+.latestText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.latestDate {
+  color: var(--color-text-on-dark-strong);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+}
+
+.latestTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* Title bottom left, lead and buttons bottom right. */
+.bottom {
+  /* keeps the content clear of the video's pause button in the corner */
+  margin-bottom: var(--space-6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--space-12);
+  align-items: end;
+}
+
+.title {
+  max-width: 10.5ch;
+  font-size: var(--fs-hero);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: var(--ls-hero);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-bottom: 10px;
+}
+
+.lead {
+  color: var(--color-text-on-dark-strong);
+  font-size: var(--fs-body-l);
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 1080px) {
+  .bottom {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .side {
+    max-width: 480px;
+    padding-bottom: 0;
+  }
+}
+
+/* Phones: no room for the post card next to the header. */
+@media (max-width: 720px) {
+  .latest {
+    display: none;
+  }
+}

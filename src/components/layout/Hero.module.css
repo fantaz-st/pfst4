@@ -20,6 +20,40 @@
   height: 520px;
 }
 
+/* Full screen: the viewport below the 40px utility row, ending one frame
+   inset above the fold. svh so phone toolbars don't make it jump. */
+.screen {
+  height: max(560px, calc(100svh - 40px - var(--frame-inset)));
+  transform-origin: 50% 0%;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Pause / play for the background video (HeroVideo): bottom-right corner,
+   above the content. */
+.videoControl {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--color-surface);
+  cursor: pointer;
+}
+
 .post {
   background: var(--pfst-modra);
 }
@@ -79,6 +113,14 @@
 
   .post .content {
     padding: 104px var(--gutter) var(--space-6);
+  }
+}
+
+/* The full-screen hero keeps its content pinned to the box on phones too. */
+@media (max-width: 720px) {
+  .screen .content {
+    position: absolute;
+    inset: 0;
   }
 }
 
