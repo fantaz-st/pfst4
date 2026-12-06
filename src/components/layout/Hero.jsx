@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import Photo from "@/components/ui/Photo";
 import HeroVideo from "./HeroVideo";
 import styles from "./Hero.module.css";
@@ -14,17 +15,21 @@ import styles from "./Hero.module.css";
  * video: { mp4, webm?, mobileMp4?, mobileWebm?, poster?, labels } — a
  *   muted background loop instead of the photo: same scrim, intro scale
  *   and scroll parallax. The browser takes the first source it can play
- *   (phone files first on ≤720px, WebM before MP4). HeroVideo plays and
+ *   (portrait phone files first, WebM before MP4). HeroVideo plays and
  *   pauses it and adds the pause button.
  * solid: render the hero without a photo or scrim
  * fit: height follows the content instead of the fixed size (home hero)
  * Children fill the box below the nav: first child at the top, last at the
  * bottom (components/layout/PageHero).
  */
+// Phone files are portrait crops: only for portrait phones.
+const PHONE = "(max-width: 720px) and (orientation: portrait)";
 const VIDEO_LABELS = { pause: "Zaustavi video", play: "Pokreni video" };
 
 export default function Hero({ size = "page", photo, video, solid = false, fit = false, labelledBy, children }) {
   const hasVideo = Boolean(video?.mp4 || video?.webm);
+  // The poster is the hero's first paint (and LCP): fetch it early.
+  if (hasVideo && video.poster) preload(video.poster, { as: "image", fetchPriority: "high" });
 
   return (
     <section className={styles.hero} aria-labelledby={labelledBy}>
@@ -38,8 +43,8 @@ export default function Hero({ size = "page", photo, video, solid = false, fit =
             <div className={styles.media} data-hero-media>
               {hasVideo ? (
                 <video className={styles.video} poster={video.poster} muted loop playsInline preload="metadata" aria-hidden="true" data-hero-video>
-                  {video.mobileWebm && <source src={video.mobileWebm} type="video/webm" media="(max-width: 720px)" />}
-                  {video.mobileMp4 && <source src={video.mobileMp4} type="video/mp4" media="(max-width: 720px)" />}
+                  {video.mobileWebm && <source src={video.mobileWebm} type="video/webm" media={PHONE} />}
+                  {video.mobileMp4 && <source src={video.mobileMp4} type="video/mp4" media={PHONE} />}
                   {video.webm && <source src={video.webm} type="video/webm" />}
                   {video.mp4 && <source src={video.mp4} type="video/mp4" />}
                 </video>

@@ -3,11 +3,8 @@ import { NEWS_POSTS } from "@/lib/wp/queries";
 import { getFeaturedCategorySlug, FEATURED_GRID_SIZE } from "@/lib/wp/news";
 import { toLanguageCodeEnum } from "@/lib/i18n/language";
 import SiteChrome from "@/components/layout/SiteChrome";
-import HomeHero from "./HomeHero";
-import HomeHeroCards from "./HomeHeroCards";
 import HomeHeroVideo from "./HomeHeroVideo";
 import QuickLinks from "./QuickLinks";
-import FeaturedNews from "./FeaturedNews";
 import FeaturedNewsGrid from "./FeaturedNewsGrid";
 import Statement from "./Statement";
 import StudyProgrammes from "./StudyProgrammes";
@@ -18,17 +15,13 @@ import { getQuickStats } from "./quickStats";
 
 const EMPTY_POSTS = { nodes: [] };
 
-// Which home hero to show: "video" (HomeHeroVideo — full-screen video,
-// latest featured post top right), "fan" (HomeHero — photo fan on the sky)
-// or "cards" (HomeHeroCards — light, a row of most-visited-page cards).
-const HERO_VERSION = "video";
-
 const COPY = {
   hr: {
-    heroTitle: "Od učionice do zapovjednog mosta.",
+    heroTitle: "Obrazovanje. Znanost. Pomorstvo.",
     heroVideoPause: "Zaustavi video",
     heroVideoPlay: "Pokreni video",
-    heroLead: "Više od 65 godina tradicije u obuci, podučavanju i prenošenju znanja budućim pomorcima i inženjerima.",
+    heroLead:
+      "Visoko obrazovanje, znanstveno-istraživački rad i suradnja s pomorskim gospodarstvom. Više od 65 godina iskustva i aktivna uloga u međunarodnoj pomorskoj zajednici.",
     // Chips floating over the home hero's photo fan.
     heroYears: { value: "65+", label: "godina tradicije", detail: "od obuke do diplome" },
     heroStudies: { value: "5", label: "prijediplomskih studija", detail: "nautika · stroj · ETI · menadžment · jahte" },
@@ -60,7 +53,6 @@ const COPY = {
     newsPrev: "Prethodne novosti",
     newsNext: "Sljedeće novosti",
     noHighlights: "Trenutačno nema istaknutih novosti.",
-    // Featured grid (FeaturedNewsGrid) "load more".
     highlightsGrid: { loadMore: "Prikaži još novosti", loading: "Učitavanje…" },
     // Statement with pills: text pieces and pills in reading order. A pill
     // sits right after the word before it (never alone at a line start).
@@ -254,6 +246,7 @@ export default async function HomePage({ language }) {
     ? await wpFetch(
         NEWS_POSTS,
         {
+          // A page of the grid; the slider and the news rows use the first few.
           first: FEATURED_GRID_SIZE,
           after: null,
           where: { language: languageCode, categoryName: featuredSlug },
@@ -263,31 +256,19 @@ export default async function HomePage({ language }) {
     : null;
   const recentPosts = recentData?.posts?.nodes ?? EMPTY_POSTS.nodes;
   const featuredNodes = featuredData?.posts?.nodes ?? [];
-  // Slider: posts with a photo, up to 6. Grid: all of them (imageless ones
-  // get the flag wall), with the cursor for "load more".
+  const featuredPageInfo = featuredData?.posts?.pageInfo ?? null;
   const featuredPosts = featuredNodes.filter((post) => post.featuredImage?.node?.sourceUrl).slice(0, 6);
-  const featuredPageInfo = featuredData?.posts?.pageInfo ?? { hasNextPage: false, endCursor: null };
-  const rowPosts = [...new Map([...recentPosts, ...featuredNodes.slice(0, 7)].map((post) => [post.id, post])).values()].sort(
-    (a, b) => new Date(b.date) - new Date(a.date),
-  );
+  const rowPosts = [...new Map([...recentPosts, ...featuredNodes.slice(0, 7)].map((post) => [post.id, post])).values()].sort((a, b) => new Date(b.date) - new Date(a.date));
 
   return (
     <SiteChrome language={language}>
-      {HERO_VERSION === "video" ? (
-        <HomeHeroVideo copy={copy} language={language} latest={featuredPosts[0]} />
-      ) : HERO_VERSION === "cards" ? (
-        <HomeHeroCards copy={copy} language={language} stats={quickStats} />
-      ) : (
-        <HomeHero copy={copy} language={language} />
-      )}
+      <HomeHeroVideo copy={copy} language={language} latest={featuredPosts[0]} />
+      {/* <HomeHeroCards copy={copy} language={language} stats={quickStats} /> */}
+      {/* <HomeHero copy={copy} language={language} /> */}
 
       <QuickLinks language={language} copy={copy} marquee={marquee} stats={quickStats} />
-
-      {/* Featured news — keep one of the two, comment out the other:
-          FeaturedNews = the slider, FeaturedNewsGrid = the 5-column V. */}
       {/* <FeaturedNews copy={copy} language={language} posts={featuredPosts} featuredSlug={featuredSlug} /> */}
       <FeaturedNewsGrid copy={copy} language={language} posts={featuredNodes} pageInfo={featuredPageInfo} />
-
       <Statement copy={copy} language={language} />
       <StudyProgrammes copy={copy} language={language} />
       <HomeNews copy={copy} language={language} posts={rowPosts} featuredSlug={featuredSlug} />
