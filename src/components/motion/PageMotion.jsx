@@ -38,45 +38,6 @@ export default function PageMotion() {
         intro.from(heroFades, { y: 24, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.5);
       }
 
-      // Home hero photo fan (features/home/HomeHero): the fan slides up
-      // from below the hero's bottom edge (the hero clips it) with every
-      // card stacked behind the centre one, untilted; then each spreads out
-      // to its place — nearest pair first — and the chips and flags pop in.
-      // Positions come from layout offsets, which ignore the tilt; cards
-      // hidden on phones (no offsetParent) are skipped.
-      const fan = homeHero?.querySelector("[data-hero-fan]");
-      const fanCenter = fan?.querySelector("[data-fan-center]");
-      if (fan && fanCenter) {
-        const rise = homeHero.getBoundingClientRect().bottom - fan.getBoundingClientRect().top;
-        // The rise overshoots a touch and settles (back.out(1): ~4% of the
-        // distance). The spread starts while it is still settling (by 35%
-        // the rise has covered ~87% of the distance), so the two read as one
-        // move; the chips and flags follow the spread. All timed off the rise.
-        const riseStart = 0.5;
-        const riseDuration = 0.75;
-        const spreadStart = riseStart + riseDuration * 0.35;
-        intro.from(fan, { y: rise, duration: riseDuration, ease: "back.out(1)" }, riseStart);
-        const cx = fanCenter.offsetLeft + fanCenter.offsetWidth / 2;
-        const cy = fanCenter.offsetTop + fanCenter.offsetHeight / 2;
-        const cards = gsap.utils
-          .toArray("[data-fan-card]", fan)
-          .filter((card) => card !== fanCenter && card.offsetParent)
-          .map((card) => ({
-            card,
-            dx: cx - (card.offsetLeft + card.offsetWidth / 2),
-            dy: cy - (card.offsetTop + card.offsetHeight / 2),
-            tilt: parseFloat(getComputedStyle(card).rotate) || 0,
-          }))
-          .sort((a, b) => Math.abs(a.dx) - Math.abs(b.dx));
-        cards.forEach(({ card, dx, dy, tilt }, index) => {
-          intro.from(card, { x: dx, y: dy, rotation: -tilt, scale: 0.92, duration: 1.1, ease: EASE.out }, spreadStart + Math.floor(index / 2) * 0.06);
-        });
-        const extras = fan.querySelectorAll("[data-fan-extra]");
-        if (extras.length) {
-          intro.from(extras, { scale: 0, opacity: 0, duration: 0.8, stagger: 0.07, ease: "back.out(2)" }, spreadStart + 0.45);
-        }
-      }
-
       document.querySelectorAll("[data-split]").forEach((el) => {
         const mode = el.getAttribute("data-split");
         if (mode === "words-scrub") return;

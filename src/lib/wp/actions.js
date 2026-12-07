@@ -2,7 +2,7 @@
 
 import { wpFetch } from "./wp";
 import { NEWS_POSTS, SITE_SEARCH } from "./queries";
-import { buildNewsWhere, getFeaturedCategorySlug, FEATURED_GRID_SIZE } from "./news";
+import { buildNewsWhere } from "./news";
 import { toLanguageCodeEnum } from "@/lib/i18n/language";
 
 const EMPTY_PAGE = {
@@ -56,23 +56,6 @@ export async function loadMoreNews({
         sort: sort === "old" ? "old" : "new",
         language: cleanLanguage(language),
       }),
-    },
-    { tags: ["wp"] },
-  );
-  return data?.posts ?? EMPTY_PAGE;
-}
-
-export async function loadMoreFeatured({ after, language } = {}) {
-  const lang = cleanLanguage(language);
-  const featuredSlug = await getFeaturedCategorySlug(lang);
-  if (!featuredSlug) return EMPTY_PAGE;
-
-  const data = await wpFetch(
-    NEWS_POSTS,
-    {
-      first: FEATURED_GRID_SIZE,
-      after: cleanCursor(after),
-      where: { language: toLanguageCodeEnum(lang), categoryName: featuredSlug },
     },
     { tags: ["wp"] },
   );

@@ -45,9 +45,9 @@ export default function FeaturedNews({ copy, language, posts, featuredSlug }) {
           <NewsSlider>
             {head(<NewsSliderControls prevLabel={copy.newsPrev} nextLabel={copy.newsNext} className={styles.sliderControls} />)}
             <NewsSliderViewport label={copy.highlightsTitle}>
-              {lead && <FeaturedCard post={lead} language={language} featuredSlug={featuredSlug} featured />}
+              {lead && <FeaturedCard post={lead} language={language} featuredSlug={featuredSlug} fallbackLabel={copy.categoryFallback} featured />}
               {rest.map((post) => (
-                <FeaturedCard key={post.id} post={post} language={language} featuredSlug={featuredSlug} />
+                <FeaturedCard key={post.id} post={post} language={language} featuredSlug={featuredSlug} fallbackLabel={copy.categoryFallback} />
               ))}
               <Link href={archive} className={styles.archiveCard}>
                 <span className={styles.archiveLabel}>{copy.allNews}</span>
@@ -67,54 +67,36 @@ export default function FeaturedNews({ copy, language, posts, featuredSlug }) {
   );
 }
 
-function FeaturedCard({ post, language, featuredSlug, featured = false }) {
+function FeaturedCard({ post, language, featuredSlug, fallbackLabel, featured = false }) {
   const category = getPostCategories(post, featuredSlug)[0];
   const image = post.featuredImage?.node;
 
-  // Same height as the featured card: the photo takes whatever height the
-  // date row and the (max three-line) title leave, so every card in the
-  // strip lines up top and bottom.
+  // Photo on top, the same height on every card so the strip lines up;
+  // then chip + date, then the title. The lead card is only wider.
   return (
-    <Link href={post.uri} className={featured ? styles.featuredCard : styles.newsCard}>
-      {featured ? (
-        <Photo src={image?.sourceUrl} alt={image?.altText ?? ""} sizes="(max-width: 720px) 85vw, 680px" className={styles.featuredPhoto} radius="feature" zoom />
-      ) : (
-        <span className={styles.newsPhoto}>
-          <Photo src={image?.sourceUrl} alt={image?.altText ?? ""} sizes="(max-width: 720px) 75vw, 420px" zoom />
-        </span>
-      )}
-      {featured && (
-        <span className={styles.featuredPanel}>
-          <span className={styles.newsMeta}>
-            <time dateTime={post.date} className="num">
-              {formatDate(post.date, language)}
-            </time>
-            {category && <Chip className={styles.newsChip}>{category.name}</Chip>}
-          </span>
-          <span className={styles.featuredTitle}>
-            {post.title}
-            <Icon name="arrow" size={24} className={styles.titleArrow} />
-          </span>
-        </span>
-      )}
-      {!featured && (
-        <>
-          <span className={styles.newsMeta}>
-            <time dateTime={post.date} className="num">
-              {formatDate(post.date, language)}
-            </time>
-            {category && (
-              <Chip tone="white" className={styles.newsChip}>
-                {category.name}
-              </Chip>
-            )}
-          </span>
-          <span className={styles.newsTitle}>
-            {post.title}
-            <Icon name="arrow" size={18} className={styles.titleArrow} />
-          </span>
-        </>
-      )}
+    <Link href={post.uri} className={featured ? `${styles.newsCard} ${styles.leadCard}` : styles.newsCard}>
+      <span className={styles.newsPhoto}>
+        <Photo
+          src={image?.sourceUrl}
+          alt={image?.altText ?? ""}
+          sizes={featured ? "(max-width: 720px) 85vw, 680px" : "(max-width: 720px) 75vw, 360px"}
+          fallback="wall"
+          seed={post.id ?? post.uri}
+          zoom
+        />
+      </span>
+      <span className={styles.newsMeta}>
+        <Chip tone="white" className={styles.newsChip}>
+          {category?.name ?? fallbackLabel}
+        </Chip>
+        <time dateTime={post.date} className="num">
+          {formatDate(post.date, language)}
+        </time>
+      </span>
+      <span className={styles.newsTitle}>
+        {post.title}
+        <Icon name="arrow" size={18} className={styles.titleArrow} />
+      </span>
     </Link>
   );
 }

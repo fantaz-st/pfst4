@@ -1,11 +1,10 @@
 import { wpFetch } from "@/lib/wp/wp";
 import { NEWS_POSTS } from "@/lib/wp/queries";
-import { getFeaturedCategorySlug, FEATURED_GRID_SIZE } from "@/lib/wp/news";
+import { getFeaturedCategorySlug } from "@/lib/wp/news";
 import { toLanguageCodeEnum } from "@/lib/i18n/language";
 import SiteChrome from "@/components/layout/SiteChrome";
 import HomeHeroVideo from "./HomeHeroVideo";
 import QuickLinks from "./QuickLinks";
-import FeaturedNewsGrid from "./FeaturedNewsGrid";
 import Statement from "./Statement";
 import StudyProgrammes from "./StudyProgrammes";
 import HomeNews from "./HomeNews";
@@ -15,6 +14,9 @@ import { getQuickStats } from "./quickStats";
 import FeaturedNews from "./FeaturedNews";
 
 const EMPTY_POSTS = { nodes: [] };
+// Featured posts to fetch: the slider shows the first six with a photo, the
+// news rows mix in the first seven.
+const FEATURED_COUNT = 15;
 
 const COPY = {
   hr: {
@@ -23,23 +25,6 @@ const COPY = {
     heroVideoPlay: "Pokreni video",
     heroLead:
       "Visoko obrazovanje, znanstveno-istraživački rad i suradnja s pomorskim gospodarstvom. Više od 65 godina iskustva i aktivna uloga u međunarodnoj pomorskoj zajednici.",
-    // Chips floating over the home hero's photo fan.
-    heroYears: { value: "65+", label: "godina tradicije", detail: "od obuke do diplome" },
-    heroStudies: { value: "5", label: "prijediplomskih studija", detail: "nautika · stroj · ETI · menadžment · jahte" },
-    // Card row of the hero version 2 (HomeHeroCards); its timetable card
-    // is the first quick link (QuickLinks.jsx).
-    heroCards: {
-      admissions: { title: "Upisi", href: "/nastava/upisi" },
-      studiesNote: "5 prijediplomskih studija",
-      consultations: { title: "Konzultacije", text: "Uvijek znaš tko je danas na konzultacijama", href: "/nastava/studiranje/konzultacije" },
-      exams: {
-        title: "Ispitni rokovi",
-        modified: "izmijenjeno",
-        upcoming: "Nadolazeći rokovi",
-        href: "/nastava/studiranje/ispitni-rokovi",
-      },
-      training: { title: "Trening centar", text: "Simulatori i tečajevi za pomorce", href: "/edukacija-pomoraca/trening-centar" },
-    },
     exploreStudies: "Istraži studije",
     admissions: "Upisi",
     newLabel: "Novo",
@@ -48,13 +33,11 @@ const COPY = {
     quickLead: "Raspored, ispitni rokovi, konzultacije i ostalo što studenti i nastavnici najčešće traže.",
     training: "Trening centar",
     // itemDescription: "[OPIS — DOPUNITI]",
-    highlightsEyebrow: "Istaknuto",
     highlightsTitle: "Istaknute novosti",
     allNews: "Sve novosti",
     newsPrev: "Prethodne novosti",
     newsNext: "Sljedeće novosti",
     noHighlights: "Trenutačno nema istaknutih novosti.",
-    highlightsGrid: { loadMore: "Prikaži još novosti", loading: "Učitavanje…" },
     // Statement with pills: text pieces and pills in reading order. A pill
     // sits right after the word before it (never alone at a line start).
     // { src } = photo pill (src: null → placeholder until the photo exists),
@@ -133,7 +116,6 @@ const COPY = {
     trainingPhoto: "[FOTO: TRENING CENTAR]",
     trainingPhotoSrc: "/images/trening centar PFST 2.webp",
     ctaSectionLabel: "Upisi i Trening centar",
-    photoTag: "[FOTO: KAMPUS ILI BROD]",
     eyebrow: "Sveučilište u Splitu",
     categoryFallback: "Obavijesti",
     timetableDays: ["PON", "UTO", "SRI", "ČET", "PET"],
@@ -143,21 +125,6 @@ const COPY = {
     heroVideoPause: "Pause video",
     heroVideoPlay: "Play video",
     heroLead: "[FACULTY INTRODUCTION — TO BE PROVIDED]",
-    heroYears: { value: "65+", label: "years of tradition", detail: "from training to diploma" },
-    heroStudies: { value: "5", label: "undergraduate programmes", detail: "nautical · engineering · ETI · management · yachts" },
-    heroCards: {
-      admissions: { title: "Admissions", href: "/en/studies" },
-      studiesNote: "5 undergraduate programmes",
-      consultations: { title: "Office hours", text: "[CONSULTATIONS TEXT — TO BE PROVIDED]", href: "/en/faculty/student-services" },
-      exams: {
-        title: "Exam periods",
-        // No English exam table: the card shows its title only.
-        modified: "updated",
-        upcoming: "Upcoming periods",
-        href: "/en/faculty/student-services",
-      },
-      training: { title: "Training centre", text: "Simulators and seafarer courses", href: "/en/seafarer-education/training-center" },
-    },
     exploreStudies: "Explore studies",
     admissions: "Admissions",
     newLabel: "New",
@@ -166,13 +133,11 @@ const COPY = {
     quickLead: "[QUICK ACCESS INTRODUCTION — TO BE PROVIDED]",
     training: "Training centre",
     // itemDescription: "[DESCRIPTION — TO BE PROVIDED]",
-    highlightsEyebrow: "Featured",
     highlightsTitle: "News from the Faculty",
     allNews: "All news",
     newsPrev: "Previous news",
     newsNext: "Next news",
     noHighlights: "There are no featured news items at this time.",
-    highlightsGrid: { loadMore: "Show more news", loading: "Loading…" },
     statement: "[FACULTY STATEMENT — TO BE PROVIDED]",
     about: "About the Faculty",
     studyEyebrow: "Studies",
@@ -227,7 +192,6 @@ const COPY = {
     trainingPhoto: "[PHOTO: TRAINING CENTRE]",
     trainingPhotoSrc: "/images/trening centar cta PFST.webp",
     ctaSectionLabel: "Admissions and Training Centre",
-    photoTag: "[PHOTO: CAMPUS OR SHIP]",
     eyebrow: "University of Split",
     categoryFallback: "News",
     timetableDays: ["MON", "TUE", "WED", "THU", "FRI"],
@@ -247,8 +211,7 @@ export default async function HomePage({ language }) {
     ? await wpFetch(
         NEWS_POSTS,
         {
-          // A page of the grid; the slider and the news rows use the first few.
-          first: FEATURED_GRID_SIZE,
+          first: FEATURED_COUNT,
           after: null,
           where: { language: languageCode, categoryName: featuredSlug },
         },
@@ -257,19 +220,15 @@ export default async function HomePage({ language }) {
     : null;
   const recentPosts = recentData?.posts?.nodes ?? EMPTY_POSTS.nodes;
   const featuredNodes = featuredData?.posts?.nodes ?? [];
-  const featuredPageInfo = featuredData?.posts?.pageInfo ?? null;
   const featuredPosts = featuredNodes.filter((post) => post.featuredImage?.node?.sourceUrl).slice(0, 6);
   const rowPosts = [...new Map([...recentPosts, ...featuredNodes.slice(0, 7)].map((post) => [post.id, post])).values()].sort((a, b) => new Date(b.date) - new Date(a.date));
 
   return (
     <SiteChrome language={language}>
       <HomeHeroVideo copy={copy} language={language} latest={featuredPosts[0]} />
-      {/* <HomeHeroCards copy={copy} language={language} stats={quickStats} /> */}
-      {/* <HomeHero copy={copy} language={language} /> */}
 
       <QuickLinks language={language} copy={copy} marquee={marquee} stats={quickStats} />
       <FeaturedNews copy={copy} language={language} posts={featuredPosts} featuredSlug={featuredSlug} />
-      {/* <FeaturedNewsGrid copy={copy} language={language} posts={featuredNodes} pageInfo={featuredPageInfo} /> */}
       <HomeNews copy={copy} language={language} posts={rowPosts} featuredSlug={featuredSlug} />
       <StudyProgrammes copy={copy} language={language} />
       <Statement copy={copy} language={language} />

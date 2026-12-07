@@ -218,8 +218,7 @@ Each block has `name`, `attributes`, `dynamicContent` (rendered HTML) and
   columns by header text (header section or first row), reads dates as
   `4.2.2027.`, ISO or Excel serials, and merges the sheet's per-programme
   and per-lecturer duplicate rows. A table it can't read stays a plain
-  table. The homepage "Ispitni rokovi" card reads the same table
-  (`quickStats` → `UpcomingExams`, upcoming termini picked in the browser).
+  table.
 - **`core/gallery`** — the image inner blocks become a mosaic that opens
   PhotoSwipe; images without width/height are skipped.
 
