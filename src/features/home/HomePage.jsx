@@ -267,11 +267,11 @@ export default async function HomePage({ language }) {
       {/* <HomeHeroCards copy={copy} language={language} stats={quickStats} /> */}
       {/* <HomeHero copy={copy} language={language} /> */}
 
+      <Statement copy={copy} language={language} />
       <QuickLinks language={language} copy={copy} marquee={marquee} stats={quickStats} />
       <FeaturedNews copy={copy} language={language} posts={featuredPosts} featuredSlug={featuredSlug} />
       {/* <FeaturedNewsGrid copy={copy} language={language} posts={featuredNodes} pageInfo={featuredPageInfo} /> */}
       <HomeNews copy={copy} language={language} posts={rowPosts} featuredSlug={featuredSlug} />
-      <Statement copy={copy} language={language} />
       <StudyProgrammes copy={copy} language={language} />
       <CallsToAction copy={copy} language={language} />
     </SiteChrome>
