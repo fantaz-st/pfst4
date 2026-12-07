@@ -134,7 +134,7 @@ export default function SiteHeader({ menu, language, frequent, languages, utilit
           </nav>
 
           <div className={styles.actions}>
-            <Button href={ENROLL_URL} variant="white" size="m">
+            <Button href={ENROLL_URL} variant="white" arrow>
               {copy.enroll}
             </Button>
             <button type="button" className={styles.menuButton} aria-label={copy.menu} aria-expanded={sheetOpen} aria-controls="site-menu" onClick={openMobileMenu}>

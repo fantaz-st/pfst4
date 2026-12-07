@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { WheelGesturesPlugin } from "embla-carousel-wheel-gestures";
-import Icon from "@/components/ui/Icon";
+import Button from "@/components/ui/Button";
 import styles from "./NewsSlider.module.css";
 
 /**
@@ -132,12 +132,8 @@ export function NewsSliderControls({ prevLabel, nextLabel, className }) {
       <span className={styles.progress} aria-hidden="true">
         <span ref={barRef} />
       </span>
-      <button type="button" className={styles.button} aria-label={prevLabel} disabled={!can.prev} onClick={() => emblaApi?.scrollPrev()}>
-        <Icon name="arrow" size={18} className={styles.back} />
-      </button>
-      <button type="button" className={styles.button} aria-label={nextLabel} disabled={!can.next} onClick={() => emblaApi?.scrollNext()}>
-        <Icon name="arrow" size={18} />
-      </button>
+      <Button variant="secondary" icon="arrowBack" aria-label={prevLabel} disabled={!can.prev} onClick={() => emblaApi?.scrollPrev()} />
+      <Button variant="secondary" icon="arrow" aria-label={nextLabel} disabled={!can.next} onClick={() => emblaApi?.scrollNext()} />
     </div>
   );
 }

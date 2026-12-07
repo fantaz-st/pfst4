@@ -5,23 +5,6 @@
   gap: var(--space-2);
 }
 
-.tool {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: var(--r-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
-  transition: background var(--dur-hover) var(--ease-out);
-}
-
-.tool:hover {
-  background: var(--color-bg-hover);
-}
-
 .status {
   position: absolute;
   top: 100%;
@@ -33,9 +16,17 @@
   color: var(--color-text-muted);
 }
 
-/* Posts: icon column on desktop; one labelled share button below 1080px. */
+/* Posts: icon column on desktop; one labelled share button below 1080px.
+   With a label the share Button is not icon-only, so on desktop it is
+   made round here. */
 .label {
   display: none;
+}
+
+.share:has(.label) {
+  aspect-ratio: 1;
+  gap: 0;
+  padding: 0;
 }
 
 .post {
@@ -60,15 +51,13 @@
   }
 
   .post .share {
+    aspect-ratio: auto;
     gap: var(--space-2);
-    width: auto;
     padding: 0 18px;
   }
 
   .post .label {
     display: inline;
-    font-size: var(--fs-small);
-    font-weight: 600;
   }
 }
 

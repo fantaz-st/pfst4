@@ -29,7 +29,7 @@ export default function FeaturedNews({ copy, language, posts, featuredSlug }) {
       </div>
       <div className={styles.highlightsActions}>
         {controls}
-        <Button href={archive} variant="primary" accessory={thumbs.length >= 2 && <ButtonThumbs images={thumbs} />}>
+        <Button href={archive} size="l" arrow={thumbs.length < 2} accessory={thumbs.length >= 2 && <ButtonThumbs images={thumbs} />}>
           {copy.allNews}
         </Button>
       </div>

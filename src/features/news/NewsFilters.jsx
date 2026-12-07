@@ -225,15 +225,13 @@ export default function NewsFilters({
             {copy.filtersHeading}
             <span className={styles.activeCount}>{copy.activeFilters(activeCount)}</span>
           </span>
-          <button
+          <Button
             ref={closeRef}
-            type="button"
-            className={styles.close}
+            size="s"
+            icon="close"
             aria-label={copy.closeFilters}
             onClick={close}
-          >
-            <Icon name="close" size={18} />
-          </button>
+          />
         </div>
 
         <div className={styles.drawerBody}>
@@ -327,15 +325,16 @@ export default function NewsFilters({
               </fieldset>
             )}
 
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size="s"
+              icon="close"
               className={styles.clear}
               disabled={activeCount === 0}
               onClick={() => router.push(pathname, { scroll: false })}
             >
-              <Icon name="close" size={16} />
               {copy.clearFilters}
-            </button>
+            </Button>
           </form>
 
           <Link
@@ -353,7 +352,7 @@ export default function NewsFilters({
         </div>
 
         <div className={styles.drawerFoot}>
-          <Button type="button" variant="primary" size="m" className={styles.apply} onClick={close}>
+          <Button className={styles.apply} onClick={close}>
             {copy.showResults}
           </Button>
         </div>

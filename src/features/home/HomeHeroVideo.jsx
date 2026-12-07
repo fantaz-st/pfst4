@@ -67,10 +67,10 @@ export default function HomeHeroVideo({ copy, language, latest }) {
             {copy.heroLead}
           </p>
           <div className={styles.actions} data-hero-fade>
-            <Button href="#studiji" variant="white">
+            <Button href="#studiji" variant="white" size="l" arrow>
               {copy.exploreStudies}
             </Button>
-            <Button href={language === "en" ? "/en/studies" : "/nastava/upisi"} variant="glass">
+            <Button href={language === "en" ? "/en/studies" : "/nastava/upisi"} variant="glass" size="l">
               {copy.admissions}
             </Button>
           </div>

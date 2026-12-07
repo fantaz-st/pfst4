@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import { getLenis } from "@/components/motion/lenisStore";
 import { trapTab } from "@/lib/focusTrap";
@@ -159,15 +160,17 @@ export default function CookieConsent({ language = "hr" }) {
             )}
           </p>
           <div className={styles.actions}>
-            <button type="button" className={`${styles.button} ${styles.outline}`} onClick={() => choose(DEFAULTS)}>
+            <Button variant="secondary" onClick={() => choose(DEFAULTS)}>
               {copy.necessaryOnly}
-            </button>
-            <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => choose({ analytics: true, history: true })}>
+            </Button>
+            <Button className={styles.acceptAll} onClick={() => choose({ analytics: true, history: true })}>
               {copy.acceptAll}
-            </button>
+            </Button>
           </div>
-          <button
-            type="button"
+          <Button
+            variant="text"
+            size="s"
+            arrow
             className={styles.customize}
             onClick={() => {
               setDraft(DEFAULTS);
@@ -175,8 +178,7 @@ export default function CookieConsent({ language = "hr" }) {
             }}
           >
             {copy.customize}
-            <Icon name="arrow" size={16} />
-          </button>
+          </Button>
         </section>
       )}
 
@@ -192,9 +194,7 @@ export default function CookieConsent({ language = "hr" }) {
                 </h2>
                 <p className={styles.text}>{copy.settingsText}</p>
               </div>
-              <button type="button" className={styles.close} aria-label={copy.close} onClick={() => setOpen(false)}>
-                <Icon name="close" size={18} />
-              </button>
+              <Button variant="soft" size="s" icon="close" aria-label={copy.close} onClick={() => setOpen(false)} />
             </div>
 
             <div className={styles.categories}>
@@ -232,15 +232,13 @@ export default function CookieConsent({ language = "hr" }) {
                 <span />
               )}
               <div className={styles.dialogActions}>
-                <button type="button" className={`${styles.button} ${styles.outline} ${styles.hideMobile}`} onClick={() => choose(DEFAULTS)}>
+                <Button variant="secondary" className={styles.hideMobile} onClick={() => choose(DEFAULTS)}>
                   {copy.necessaryOnly}
-                </button>
-                <button type="button" className={`${styles.button} ${styles.outline}`} onClick={() => choose(draft)}>
+                </Button>
+                <Button variant="secondary" onClick={() => choose(draft)}>
                   {copy.save}
-                </button>
-                <button type="button" className={`${styles.button} ${styles.primary}`} onClick={() => choose({ analytics: true, history: true })}>
-                  {copy.acceptAll}
-                </button>
+                </Button>
+                <Button onClick={() => choose({ analytics: true, history: true })}>{copy.acceptAll}</Button>
               </div>
             </div>
           </section>

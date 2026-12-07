@@ -222,11 +222,11 @@ export default function HomeNewsRows({ posts, featuredSlug, language, labels }) 
 
       <div className={styles.more}>
         {hasMore && (
-          <Button variant="outline" arrow={false} onClick={() => setExpanded((value) => !value)} aria-expanded={expanded}>
+          <Button variant="secondary" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded}>
             {expanded ? labels.fewer : labels.showMore}
           </Button>
         )}
-        <Button href={labels.archiveHref} variant="primary">
+        <Button href={labels.archiveHref} arrow>
           {labels.allNews}
         </Button>
       </div>

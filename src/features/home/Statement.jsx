@@ -46,8 +46,10 @@ export default function Statement({ copy, language }) {
           <StatementText parts={copy.statement} />
         </p>
         <div className={styles.statementActions} data-fade>
-          <Button href={about}>{copy.about}</Button>
-          <Button href="#studiji" variant="outline" arrow={false}>
+          <Button href={about} arrow>
+            {copy.about}
+          </Button>
+          <Button href="#studiji" variant="secondary">
             {copy.studyTitle}
           </Button>
         </div>

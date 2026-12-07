@@ -36,7 +36,7 @@ export default function PageResults({ initialPages, initialPageInfo, query, lang
       <PageCards pages={pages} />
       {pageInfo.hasNextPage && (
         <div className={styles.more}>
-          <Button variant="outline" onClick={loadMore} disabled={isPending} aria-busy={isPending}>
+          <Button variant="secondary" onClick={loadMore} loading={isPending}>
             {copy.loadMorePages}
           </Button>
         </div>

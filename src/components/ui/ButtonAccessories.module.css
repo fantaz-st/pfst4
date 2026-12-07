@@ -1,6 +1,8 @@
-/* Accessories inside <Button accessory>. The button carries
-   data-accessory="dark" (modra) or "light" (white); its hover and focus
-   drive the motion. Geometry is the component's own (literal px). */
+/* Smart extras inside <Button accessory>. The button carries
+   data-button-tone="dark" (primary, glass: white extras) or "light"
+   (secondary, soft, white: modra extras), sets --btn-acc (40 / 32 / 28px
+   for l / m / s) and --btn-ring (its current background); its hover and
+   focus drive the motion. Geometry is the component's own (literal px). */
 
 .thumb,
 .badge,
@@ -19,8 +21,8 @@
 }
 
 .thumb {
-  width: 46px;
-  height: 36px;
+  width: calc(var(--btn-acc) * 1.15);
+  height: calc(var(--btn-acc) - 4px);
   border: 2px solid var(--color-surface);
   border-radius: 9px;
   object-fit: cover;
@@ -29,7 +31,7 @@
 }
 
 .thumb + .thumb {
-  margin-left: -22px;
+  margin-left: calc(var(--btn-acc) * -0.55);
 }
 
 .thumb:nth-child(1) {
@@ -44,54 +46,57 @@
   transform: rotate(11deg);
 }
 
-[data-accessory]:is(:hover, :focus-visible) .thumb:nth-child(1) {
+[data-button-tone]:is(:hover, :focus-visible) .thumb:nth-child(1) {
   transform: rotate(-16deg) translate(-6px, -3px);
 }
 
-[data-accessory]:is(:hover, :focus-visible) .thumb:nth-child(2) {
+[data-button-tone]:is(:hover, :focus-visible) .thumb:nth-child(2) {
   transform: rotate(2deg) translateY(-5px);
 }
 
-[data-accessory]:is(:hover, :focus-visible) .thumb:nth-child(3) {
+[data-button-tone]:is(:hover, :focus-visible) .thumb:nth-child(3) {
   transform: rotate(16deg) translate(6px, -2px);
 }
 
-/* ---- Badge ---- */
+/* ---- Badge: "+15", "4", "• 3 otvorena", "do [ROK]" ---- */
 .badge {
   display: inline-flex;
+  min-width: var(--btn-acc);
+  height: var(--btn-acc);
+  box-sizing: border-box;
   align-items: center;
-  gap: var(--space-2);
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 12px;
-  font-size: var(--fs-body);
+  justify-content: center;
+  gap: 6px;
+  padding: 0 calc(var(--btn-acc) * 0.33);
+  border-radius: var(--r-pill);
+  font-size: 0.88em;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
 }
 
-[data-accessory="dark"] .badge {
+[data-button-tone="dark"] .badge {
   background-color: var(--color-surface);
   color: var(--color-text);
 }
 
-[data-accessory="light"] .badge {
+[data-button-tone="light"] .badge {
   background-color: var(--color-primary);
   color: var(--color-surface);
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: var(--r-pill);
   background: var(--color-accent);
 }
 
-[data-accessory]:is(:hover, :focus-visible) .badge {
+[data-button-tone]:is(:hover, :focus-visible) .badge {
   transform: translateX(3px);
 }
 
-[data-accessory="dark"]:is(:hover, :focus-visible) .badge {
+[data-button-tone="dark"]:is(:hover, :focus-visible) .badge {
   background-color: var(--tint-plava-3);
 }
 
@@ -103,25 +108,22 @@
 
 .face {
   display: inline-flex;
+  width: var(--btn-acc);
+  height: var(--btn-acc);
+  box-sizing: border-box;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 2px solid var(--color-primary);
+  border: 2px solid var(--btn-ring);
   border-radius: var(--r-pill);
   background-color: var(--tint-plava-1);
   color: var(--color-text);
-  font-size: var(--fs-label);
+  font-size: calc(var(--btn-acc) * 0.3);
   font-weight: 700;
   letter-spacing: 0;
 }
 
-[data-accessory="light"] .face {
-  border-color: var(--color-surface);
-}
-
 .face + .face {
-  margin-left: -12px;
+  margin-left: calc(var(--btn-acc) * -0.28);
 }
 
 .face:nth-child(3n + 2) {
@@ -129,7 +131,7 @@
 }
 
 .face:nth-child(3n + 3) {
-  background-color: var(--tint-modra-1);
+  background-color: var(--color-surface);
 }
 
 /* Text on plava is modra (STYLEGUIDE §2). */
@@ -137,19 +139,19 @@
   background-color: var(--color-accent);
 }
 
-[data-accessory]:is(:hover, :focus-visible) .face:nth-child(1) {
+[data-button-tone]:is(:hover, :focus-visible) .face:nth-child(1) {
   transform: translateX(-6px);
 }
 
-[data-accessory]:is(:hover, :focus-visible) .face:nth-child(2) {
+[data-button-tone]:is(:hover, :focus-visible) .face:nth-child(2) {
   transform: translateX(-2px);
 }
 
-[data-accessory]:is(:hover, :focus-visible) .face:nth-child(3) {
+[data-button-tone]:is(:hover, :focus-visible) .face:nth-child(3) {
   transform: translateX(2px);
 }
 
-[data-accessory]:is(:hover, :focus-visible) .face:nth-child(4) {
+[data-button-tone]:is(:hover, :focus-visible) .face:nth-child(4) {
   transform: translateX(6px);
 }
 
@@ -162,22 +164,22 @@
 
 .code {
   display: inline-flex;
+  height: calc(var(--btn-acc) - 6px);
   align-items: center;
-  height: 32px;
   padding: 0 10px;
-  border-radius: var(--r-mini);
+  border-radius: var(--r-pill);
   font-size: var(--fs-meta);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
 }
 
-[data-accessory="dark"] .code {
+[data-button-tone="dark"] .code {
   background-color: var(--color-surface);
   color: var(--color-text);
 }
 
-[data-accessory="light"] .code {
+[data-button-tone="light"] .code {
   background-color: var(--color-primary);
   color: var(--color-surface);
 }
@@ -190,7 +192,7 @@
   transition-delay: 80ms;
 }
 
-[data-accessory]:is(:hover, :focus-visible) .code {
+[data-button-tone]:is(:hover, :focus-visible) .code {
   transform: translateY(-3px);
 }
 

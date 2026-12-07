@@ -65,7 +65,7 @@ export default function FeaturedGrid({ posts, pageInfo, language, copy }) {
 
       {page?.hasNextPage && (
         <div className={styles.more}>
-          <Button variant="outline" onClick={loadMore} disabled={pending} aria-busy={pending}>
+          <Button variant="secondary" onClick={loadMore} loading={pending}>
             {pending ? copy.loading : copy.loadMore}
           </Button>
         </div>

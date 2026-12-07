@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
+import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import { LEVELS, currentPeriod, searchKey, zagrebToday } from "@/features/exams/exams";
 import { KEYS, rememberExams, useStored } from "@/lib/personal";
@@ -283,9 +284,9 @@ export default function Exams({ periods, subjects, programmes, language = "hr" }
       {matches.length === 0 ? (
         <div className={styles.empty}>
           <p>{copy.empty}</p>
-          <button type="button" className={styles.clear} onClick={() => choose({ semester: ALL, programme: ALL })}>
+          <Button variant="secondary" size="s" onClick={() => choose({ semester: ALL, programme: ALL })}>
             {copy.clear}
-          </button>
+          </Button>
         </div>
       ) : (
         <div className={styles.list}>

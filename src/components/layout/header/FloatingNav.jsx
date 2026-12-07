@@ -240,7 +240,7 @@ export default function FloatingNav({
             );
           })}
         </span>
-        {/* <Button href={ENROLL_URL} variant="accent" size="s" className={styles.enroll}>
+        {/* <Button href={ENROLL_URL} size="s" className={styles.enroll}>
           {copy.enroll}
         </Button> */}
         <span className={styles.actions}>

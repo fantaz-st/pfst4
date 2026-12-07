@@ -19,7 +19,9 @@ export default function NotFoundView({ language = "hr" }) {
         fallback="wall"
       />
       <div className={styles.wrap}>
-        <Button href={localizedHomeUri(language)}>{copy.notFoundHomeLink}</Button>
+        <Button href={localizedHomeUri(language)} arrow>
+          {copy.notFoundHomeLink}
+        </Button>
       </div>
     </>
   );

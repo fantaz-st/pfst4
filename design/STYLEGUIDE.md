@@ -65,7 +65,16 @@ Load with `next/font/google`, subsets `latin` + `latin-ext` (č ć š ž đ). We
 Nested rule: inner radius = outer radius − padding (32 card, 14 padding → ~18–22 image).
 
 ## 6. Components
-- **Button** — pill, 52px (L) / 48 (M) / 44 (S). Label 15/500, left padding 24, 38px arrow circle on the right; on hover the arrow rotates −45° (.5s, ease-out). Variants: primary (modra), white (on photo/dark), accent (plava + modra text), outline (1px `#C3CCD8` inset), glass (white 14% + blur, only over photo/dark). Buttons without a circle = secondary action.
+- **Button** (design "Osnovni gumbi" / "Pametni gumbi") — pill, label 600. Sizes: **L 64px** (hero, CTA sections, 17px) · **M 52px** (content, default, 15px) · **S 44px** (cards, tools, 14.5px). Variants:
+  - *Glavni* (primary) — modra + soft shadow; the most important action, one per screen. *Sa strelicom* when it leads to a new page: plava circle (44/38/32px) with a modra arrow on the right, rotates −45° on hover (.5s, ease-out).
+  - *Sekundarni* (secondary) — 1px `--color-line-strong` inset, modra on hover; next to a primary.
+  - *Mekani* (soft) — `--tint-modra-2` → `--tint-modra-1` on hover; quiet actions in cards and tools.
+  - *Bijeli* (white) — on modra (footer, modra sections); modra arrow circle.
+  - *Stakleni* (glass) — white 14% + blur, only over photo/video (hero).
+  - *Tekstualni* (text) — no fill, arrow → ; underline on hover. In text and under sections.
+  - *Samo ikona* — round, same sizes; share, print, close. Always an `aria-label`.
+  - Disabled: 40% opacity, no shadow. Loading: spinner before the label, full colour.
+  - *Pametni* — the same variants with a smart extra on the right that shows something real; it follows the button's colours (white on primary/glass, modra on the rest): photo thumbs ("Sve novosti"), count badge ("Učitaj još +15", "Svi studiji 4"), badge with a plava dot ("Natječaji • 3 otvorena"), initials ("Konzultacije"), course codes ("Tečajevi"), deadline ("Upiši se do …", only while enrolment is open).
 - **Arrow circle (`go`)** — 44/52px round, bg `--color-bg`, modra arrow; hover: rotates −45° and fills modra.
 - **Eyebrow** — 32px pill, 7px plava dot + Label text. Light (white bg) and dark (white 10%) versions.
 - **Chip** — 28px pill, 12.5/500, bg `--color-bg` (or white on bg).

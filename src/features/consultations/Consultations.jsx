@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import { DAYS, searchKey } from "@/features/consultations/consultations";
 import { EMPTY_LIST, KEYS, toggleStarred, useStored } from "@/lib/personal";
@@ -226,16 +227,16 @@ export default function Consultations({ entries, language = "hr" }) {
       {empty ? (
         <div className={styles.empty}>
           <p>{copy.empty}</p>
-          <button
-            type="button"
-            className={styles.clear}
+          <Button
+            variant="secondary"
+            size="s"
             onClick={() => {
               setQuery("");
               setDay(ALL);
             }}
           >
             {copy.clear}
-          </button>
+          </Button>
         </div>
       ) : day === ALL ? (
         <div className={styles.layout}>

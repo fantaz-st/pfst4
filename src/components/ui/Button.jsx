@@ -3,44 +3,70 @@ import Icon from "./Icon";
 import Magnetic from "./Magnetic";
 import styles from "./Button.module.css";
 
-const VARIANTS = new Set(["primary", "white", "accent", "outline", "glass"]);
+const VARIANTS = new Set(["primary", "secondary", "soft", "white", "glass", "text"]);
 const SIZES = new Set(["l", "m", "s"]);
+// Variants on a dark surface (or dark themselves): their accessories are
+// white. The rest sit on light surfaces and get modra accessories.
+const DARK = new Set(["primary", "glass"]);
+const ICON_SIZE = { l: 20, m: 18, s: 16 };
 
 /**
- * Pill button (STYLEGUIDE §6). Renders a Next <Link> for internal hrefs,
- * <a> for external ones and <button> otherwise.
+ * The site's one button (STYLEGUIDE §6 "Gumbi"). Renders a Next <Link> for
+ * internal hrefs, <a> for external ones, <button> otherwise, and a <span>
+ * with as="span" — the look of a button inside a card that is itself the
+ * link (it reacts to that link's hover).
  *
- * - variant: primary (modra) · white (on photo/dark) · accent (plava,
- *   modra text) · outline (1px line) · glass (only over photo/dark)
- * - size: l 52px · m 48px · s 44px
- * - arrow: the circle on the right that turns −45° on hover. On by default
- *   for primary / white / accent; a button without it is a secondary
- *   action, which is how outline and glass are used.
- * - magnetic: follows the pointer on hover devices (§8).
- * - accessory: a small extra on the right (ButtonThumbs, ButtonBadge,
- *   ButtonFaces, ButtonCodes), hidden from assistive tech. It takes the
- *   arrow's place and gives the button the 64px look: modra, or white for
- *   variant="white". When it carries information, pass the same as text in
+ * - variant:
+ *   primary   — modra, the most important action; one per screen
+ *   secondary — 1px line, next to a primary
+ *   soft      — tint, quiet actions in cards and tools
+ *   white     — on modra (footer, modra sections)
+ *   glass     — over a photo or video (hero)
+ *   text      — a link in text and under sections ("Sve novosti →")
+ * - size: l 64px (hero, CTA sections) · m 52px (content, default) ·
+ *   s 44px (cards, tools)
+ * - arrow: the circle on the right that turns −45° on hover, for a button
+ *   that leads to a new page. On text, a plain arrow.
+ * - icon: an Icon name before the label; without children the button is
+ *   icon-only (round) and needs an aria-label.
+ * - loading: spinner, disabled and aria-busy (load more, form submit).
+ * - accessory: a smart extra on the right (ButtonThumbs, ButtonBadge,
+ *   ButtonFaces, ButtonCodes), hidden from assistive tech, in the button's
+ *   colours (white on primary / glass, modra on the rest). It takes the
+ *   arrow's place. When it carries information, pass the same as text in
  *   accessoryLabel so it is part of the accessible name.
+ * - magnetic: follows the pointer on hover devices (§8).
  */
 export default function Button({
   href,
+  as,
   variant = "primary",
-  size = "l",
+  size = "m",
+  arrow = false,
+  icon,
+  loading = false,
   accessory,
   accessoryLabel,
-  arrow = !accessory && variant !== "outline" && variant !== "glass",
   magnetic = false,
+  disabled,
   className,
   children,
   ...rest
 }) {
-  const tone = variant === "white" ? "light" : "dark";
+  const kind = VARIANTS.has(variant) ? variant : "primary";
+  const scale = SIZES.has(size) ? size : "m";
+  const iconOnly = Boolean(icon) && (children === undefined || children === null || children === false);
+  const showArrow = arrow && !accessory && !iconOnly;
+
   const classes = [
     styles.button,
-    ...(accessory
-      ? [styles.withAccessory, styles[tone]]
-      : [styles[VARIANTS.has(variant) ? variant : "primary"], styles[SIZES.has(size) ? size : "l"], arrow ? styles.withArrow : null]),
+    styles[kind],
+    styles[scale],
+    iconOnly ? styles.iconOnly : null,
+    showArrow ? styles.withArrow : null,
+    accessory ? styles.withAccessory : null,
+    loading ? styles.loading : null,
+    as === "span" ? styles.decorative : null,
     className,
   ]
     .filter(Boolean)
@@ -48,29 +74,42 @@ export default function Button({
 
   const content = (
     <>
-      <span>
-        {children}
-        {accessory && accessoryLabel && <span className="visually-hidden">{` (${accessoryLabel})`}</span>}
-      </span>
+      {loading ? (
+        <span className={styles.spinner} aria-hidden="true" />
+      ) : (
+        icon && <Icon name={icon} size={ICON_SIZE[scale]} className={styles.icon} />
+      )}
+      {!iconOnly && (
+        <span className={styles.label}>
+          {children}
+          {accessory && accessoryLabel && <span className="visually-hidden">{` (${accessoryLabel})`}</span>}
+        </span>
+      )}
       {accessory && (
         <span className={styles.accessory} aria-hidden="true">
           {accessory}
         </span>
       )}
-      {!accessory && arrow && (
+      {showArrow && (
         <span className={styles.arrow} aria-hidden="true">
-          <Icon name="arrow" size={size === "s" ? 14 : 15} />
+          <Icon name="arrow" size={kind === "text" ? 16 : ICON_SIZE[scale] - 3} />
         </span>
       )}
     </>
   );
 
-  // The accessory components style themselves from this attribute
-  // (dark / light, and the button's hover).
-  const attributes = accessory ? { "data-accessory": tone, ...rest } : rest;
+  // The accessory components take their colours from this attribute.
+  const tone = DARK.has(kind) ? "dark" : "light";
+  const attributes = { "data-button-tone": tone, ...rest };
 
   let element;
-  if (href) {
+  if (as === "span") {
+    element = (
+      <span className={classes} data-button-tone={tone} {...rest}>
+        {content}
+      </span>
+    );
+  } else if (href) {
     const external = /^(https?:)?\/\//.test(href) || href.startsWith("mailto:");
     element = external ? (
       <a href={href} className={classes} {...attributes}>
@@ -83,7 +122,13 @@ export default function Button({
     );
   } else {
     element = (
-      <button type="button" className={classes} {...attributes}>
+      <button
+        type="button"
+        className={classes}
+        disabled={disabled || loading}
+        {...(loading ? { "aria-busy": true } : null)}
+        {...attributes}
+      >
         {content}
       </button>
     );

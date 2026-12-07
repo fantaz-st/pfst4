@@ -159,30 +159,12 @@
   position: absolute;
   bottom: 12px;
   left: 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 40px;
-  padding: 0 5px 0 16px;
-  border-radius: var(--r-pill);
-  background: var(--pfst-bijela);
-  color: var(--pfst-modra);
-  font-size: 14px;
-  font-weight: 700;
 }
 
-.pillArrow,
 .trainingArrow {
   display: grid;
   place-items: center;
   border-radius: var(--r-pill);
-}
-
-.pillArrow {
-  width: 30px;
-  height: 30px;
-  background: var(--pfst-modra);
-  color: var(--pfst-bijela);
 }
 
 /* 3 · Studies CTA + consultations */

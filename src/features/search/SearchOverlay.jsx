@@ -179,10 +179,9 @@ export default function SearchOverlay({ ref, open, onClose, language, frequent }
             <label htmlFor="site-search-input" className={styles.label}>
               {copy.search}
             </label>
-            <button type="button" className={styles.close} onClick={onClose}>
+            <Button variant="glass" size="s" icon="close" className={styles.close} onClick={onClose}>
               {copy.closeSearch}
-              <Icon name="close" size={14} />
-            </button>
+            </Button>
           </div>
           <div className={styles.field}>
             <input
@@ -198,17 +197,16 @@ export default function SearchOverlay({ ref, open, onClose, language, frequent }
               onChange={(event) => setQuery(event.target.value)}
             />
             {query && (
-              <button
-                type="button"
-                className={styles.clear}
+              <Button
+                variant="glass"
+                size="s"
+                icon="close"
                 aria-label={copy.searchClear}
                 onClick={() => {
                   setQuery("");
                   inputRef.current?.focus();
                 }}
-              >
-                <Icon name="close" size={16} />
-              </button>
+              />
             )}
           </div>
         </form>
@@ -331,7 +329,7 @@ export default function SearchOverlay({ ref, open, onClose, language, frequent }
               )}
 
               <div className={styles.spacer} />
-              <Button href={fullHref} variant="accent" size="l" className={styles.all} onClick={closeAndRemember}>
+              <Button href={fullHref} variant="white" arrow className={styles.all} onClick={closeAndRemember}>
                 {copy.searchAll(term)}
               </Button>
             </>

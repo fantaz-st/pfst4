@@ -1,8 +1,6 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import Button from "@/components/ui/Button";
-import Icon from "@/components/ui/Icon";
 import { getTimetableData } from "@/lib/sceduly";
 import { TIMETABLE_URI, addDays, buildWeek, filterEvents, formatDay, isIsoDate, mondayOf, todayInZagreb } from "@/lib/timetable";
 import TimetableControls from "./TimetableControls";
@@ -127,17 +125,13 @@ export default async function TimetablePage({ searchParams }) {
             />
           </Suspense>
           <nav className={styles.weekNav} aria-label="Tjedan">
-            <Link href={hrefFor(selectionParams, addDays(week, -7))} className={styles.weekArrow} aria-label={COPY.prev} scroll={false}>
-              <Icon name="arrow" size={18} className={styles.flip} />
-            </Link>
+            <Button href={hrefFor(selectionParams, addDays(week, -7))} variant="secondary" size="s" icon="arrowBack" aria-label={COPY.prev} scroll={false} />
             <span className={`${styles.weekLabel} num`}>
               {formatDay(week)} – {formatDay(friday)} <span className={styles.year}>{friday.slice(0, 4)}.</span>
             </span>
-            <Link href={hrefFor(selectionParams, addDays(week, 7))} className={styles.weekArrow} aria-label={COPY.next} scroll={false}>
-              <Icon name="arrow" size={18} />
-            </Link>
+            <Button href={hrefFor(selectionParams, addDays(week, 7))} variant="secondary" size="s" icon="arrow" aria-label={COPY.next} scroll={false} />
             {week !== currentMonday && (
-              <Button href={hrefFor(selectionParams, currentMonday)} variant="outline" size="s" scroll={false}>
+              <Button href={hrefFor(selectionParams, currentMonday)} variant="secondary" size="s" scroll={false}>
                 {COPY.thisWeek}
               </Button>
             )}

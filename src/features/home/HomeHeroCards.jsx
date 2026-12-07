@@ -67,8 +67,10 @@ export default function HomeHeroCards({ copy, language, stats = {} }) {
         {/* Phones: the CTA box sits in the card row off screen, so the
             buttons come up here instead. */}
         <div className={styles.mobileActions} data-hero-fade>
-          <Button href="#studiji">{copy.exploreStudies}</Button>
-          <Button href={cards.admissions.href} variant="outline">
+          <Button href="#studiji" arrow>
+            {copy.exploreStudies}
+          </Button>
+          <Button href={cards.admissions.href} variant="secondary">
             {copy.admissions}
           </Button>
         </div>
@@ -93,18 +95,15 @@ export default function HomeHeroCards({ copy, language, stats = {} }) {
         {/* 2 · Admissions */}
         <Link href={cards.admissions.href} className={`${styles.card} ${styles.admissions}`} data-hero-fade>
           <Image src="/images/PFST - hero -sailing -team.png" alt="" fill sizes="216px" priority className={styles.photo} style={{ objectPosition: "42% 50%" }} />
-          <span className={styles.pill}>
+          <Button as="span" variant="white" size="s" arrow className={styles.pill}>
             {cards.admissions.title}
-            <span className={styles.pillArrow} aria-hidden="true">
-              <Icon name="arrow" size={16} />
-            </span>
-          </span>
+          </Button>
         </Link>
 
         {/* 3 · Studies CTA + consultations */}
         <div className={styles.stack}>
           <div className={styles.cta} data-hero-fade>
-            <Button href="#studiji" size="m" className={styles.ctaButton}>
+            <Button href="#studiji" arrow className={styles.ctaButton}>
               {copy.exploreStudies}
             </Button>
             <span className={styles.ctaNote}>{cards.studiesNote}</span>

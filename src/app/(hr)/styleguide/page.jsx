@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ArrowCircle from "@/components/ui/ArrowCircle";
 import Button from "@/components/ui/Button";
+import { ButtonBadge, ButtonCodes, ButtonFaces, ButtonThumbs } from "@/components/ui/ButtonAccessories";
 import Chip from "@/components/ui/Chip";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Icon, { ICON_NAMES } from "@/components/ui/Icon";
@@ -107,9 +108,11 @@ const PROSE_BLOCKS = [
 ];
 
 function Section({ title, children }) {
+  // aria-labelledby takes a space-separated list, so the id has no spaces.
+  const id = `sg-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   return (
-    <section className={styles.section} aria-labelledby={`sg-${title}`}>
-      <h2 id={`sg-${title}`} className={styles.sectionTitle}>
+    <section className={styles.section} aria-labelledby={id}>
+      <h2 id={id} className={styles.sectionTitle}>
         {title}
       </h2>
       {children}
@@ -154,38 +157,107 @@ export default function StyleguidePage() {
           </ul>
         </Section>
 
-        <Section title="Gumbi">
+        <Section title="Osnovni gumbi">
           <div className={styles.row}>
-            <Button href="/styleguide">Primarni L</Button>
-            <Button href="/styleguide" size="m">
-              Primarni M
+            <Button href="/styleguide">Glavni</Button>
+            <Button href="/styleguide" arrow magnetic>
+              Glavni sa strelicom
             </Button>
-            <Button href="/styleguide" size="s">
-              Primarni S
+            <Button href="/styleguide" variant="secondary">
+              Sekundarni
             </Button>
-            <Button href="/styleguide" variant="accent" magnetic>
-              Upiši se (magnetski)
+            <Button variant="soft">Mekani</Button>
+            <Button href="/styleguide" variant="text" arrow>
+              Tekstualni
             </Button>
-            <Button href="/styleguide" variant="outline">
-              Obrub
+            <Button variant="secondary" icon="share" aria-label="Podijeli" />
+          </div>
+          <div className={styles.row}>
+            <Button disabled>Glavni</Button>
+            <Button disabled arrow>
+              Glavni sa strelicom
             </Button>
-            <Button variant="outline" arrow>
-              Obrub sa strelicom
+            <Button variant="secondary" disabled>
+              Sekundarni
             </Button>
-            <Button disabled>Onemogućen</Button>
+            <Button variant="soft" disabled>
+              Mekani
+            </Button>
+            <Button variant="text" arrow disabled>
+              Tekstualni
+            </Button>
+            <Button variant="secondary" icon="share" aria-label="Podijeli" disabled />
           </div>
           <div className={`${styles.row} ${styles.dark}`}>
-            <Button href="/styleguide" variant="white">
+            <Button href="/styleguide" variant="white" arrow>
               Bijeli
-            </Button>
-            <Button href="/styleguide" variant="white" size="m">
-              Bijeli M
             </Button>
             <Button href="/styleguide" variant="glass">
               Stakleni
             </Button>
-            <Button href="/styleguide" variant="accent" size="s">
-              Naglašeni S
+            <Button variant="glass" icon="close" aria-label="Zatvori" />
+          </div>
+          {["l", "m", "s"].map((size) => (
+            <div key={size} className={styles.row}>
+              <Button size={size}>Veličina {size.toUpperCase()}</Button>
+              <Button size={size} variant="secondary">
+                Sekundarni
+              </Button>
+              <Button size={size} variant="secondary" icon="share" aria-label="Podijeli" />
+              <Button size={size} variant="secondary" icon="print">
+                S ikonom
+              </Button>
+            </div>
+          ))}
+          <div className={styles.row}>
+            <Button loading>Učitavanje…</Button>
+            <Button variant="secondary" loading>
+              Učitavanje…
+            </Button>
+          </div>
+        </Section>
+
+        {/* TODO: every figure, name and date below is placeholder content. */}
+        <Section title="Pametni gumbi">
+          {["l", "m"].map((size) => (
+            <div key={size} className={styles.row}>
+              <Button
+                href="/styleguide"
+                size={size}
+                accessory={
+                  <ButtonThumbs
+                    images={[
+                      { src: "/images/trening centar PFST 2.webp", alt: "" },
+                      { src: "/images/trening centar cta PFST.webp", alt: "" },
+                    ]}
+                  />
+                }
+              >
+                Sve novosti
+              </Button>
+              <Button size={size} variant="secondary" accessory={<ButtonBadge>+00</ButtonBadge>} accessoryLabel="još 00">
+                Učitaj još
+              </Button>
+              <Button href="/styleguide" size={size} variant="soft" accessory={<ButtonBadge dot>0 otvorena</ButtonBadge>} accessoryLabel="0 otvorena">
+                Natječaji
+              </Button>
+              <Button href="/styleguide" size={size} variant="secondary" accessory={<ButtonBadge>0</ButtonBadge>} accessoryLabel="0">
+                Svi studiji
+              </Button>
+              <Button href="/styleguide" size={size} variant="soft" accessory={<ButtonFaces names={["Ime Prezime", "Ime Prezime", "Ime Prezime", "Ime Prezime", "Ime Prezime"]} />}>
+                Konzultacije
+              </Button>
+              <Button href="/styleguide" size={size} accessory={<ButtonCodes codes={["TODO", "000", "000A"]} />}>
+                Tečajevi
+              </Button>
+            </div>
+          ))}
+          <div className={`${styles.row} ${styles.dark}`}>
+            <Button href="/styleguide" variant="white" size="l" accessory={<ButtonBadge>do [ROK]</ButtonBadge>} accessoryLabel="do [ROK]">
+              Upiši se
+            </Button>
+            <Button href="/styleguide" variant="glass" size="l" accessory={<ButtonBadge>do [ROK]</ButtonBadge>} accessoryLabel="do [ROK]">
+              Upisi
             </Button>
           </div>
         </Section>

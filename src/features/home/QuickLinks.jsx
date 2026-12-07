@@ -19,7 +19,15 @@ export const QUICK_LINKS = {
       description: "Izmijenjeno: 14. 11. 2026.",
       imageSrc: "/images/sceduly-timetable.webp",
     },
-    { title: "Upisi", href: "/nastava/upisi", icon: "cap", style: "accent", tone: "accent", description: "Sve informacije o upisima — upisni rokovi, potrebni dokumenti i ostalo.", short: "Rokovi, dokumenti i sve o upisima" },
+    {
+      title: "Upisi",
+      href: "/nastava/upisi",
+      icon: "cap",
+      style: "accent",
+      tone: "accent",
+      description: "Sve informacije o upisima — upisni rokovi, potrebni dokumenti i ostalo.",
+      short: "Rokovi, dokumenti i sve o upisima",
+    },
     { title: "Ispitni rokovi", href: "/nastava/studiranje/ispitni-rokovi", icon: "exam", tone: "navy", description: "Izmijenjeno: 12. 11. 2026." },
     { title: "Konzultacije", href: "/nastava/studiranje/konzultacije", icon: "chat", tone: "plava", description: "Izmijenjeno: 10. 11. 2026.", live: "consultations" },
     { title: "Trening centar", href: "/edukacija-pomoraca/trening-centar", icon: "building", style: "image", tone: "photo", short: "Simulatori i tečajevi za pomorce" },
@@ -28,7 +36,15 @@ export const QUICK_LINKS = {
   ],
   en: [
     { title: "Timetable", href: "/en/studies", icon: "clock", style: "large" },
-    { title: "Admissions", href: "/en/studies", icon: "cap", style: "accent", tone: "accent", description: "Everything about admissions — deadlines, required documents and more.", short: "Deadlines, documents and more" },
+    {
+      title: "Admissions",
+      href: "/en/studies",
+      icon: "cap",
+      style: "accent",
+      tone: "accent",
+      description: "Everything about admissions — deadlines, required documents and more.",
+      short: "Deadlines, documents and more",
+    },
     { title: "Student services", href: "/en/faculty/student-services", icon: "exam", tone: "navy", short: "Help with studying at PFST" },
     { title: "Teachers and associates", href: "/en/faculty/general-information/structure/teachers-and-associates", icon: "users", tone: "modra", short: "Directory and contacts" },
     { title: "Training centre", href: "/en/seafarer-education/training-center", icon: "building", style: "image", tone: "photo", short: "Simulators and seafarer courses" },
@@ -61,7 +77,7 @@ export default function QuickLinks({ language, copy, marquee, stats = {} }) {
               {copy.quickTitle}
             </h2>
           </div>
-          <p className={styles.sectionLead}>{copy.quickLead}</p>
+          {/* <p className={styles.sectionLead}>{copy.quickLead}</p> */}
         </div>
 
         <div className={styles.bento} data-stagger>

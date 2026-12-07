@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import { useGsap } from "@/components/motion/useGsap";
 import { EASE } from "@/components/motion/gsap";
@@ -131,10 +132,9 @@ export default function MegaPanel({ item, language, frequent, onClose, floating 
               {link.label}
             </Link>
           ))}
-          <button type="button" className={styles.close} onClick={() => onClose()}>
+          <Button variant="soft" size="s" icon="close" className={styles.close} onClick={() => onClose()}>
             {copy.close}
-            <Icon name="close" size={14} />
-          </button>
+          </Button>
         </div>
       </div>
       <div className={styles.flags} aria-hidden="true" />

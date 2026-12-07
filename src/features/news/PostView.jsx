@@ -172,7 +172,7 @@ export default async function PostView({ node }) {
             <SplitReveal as="h2" id="related-heading" mode="lines" start="top bottom" className={styles.relatedTitle}>
               {copy.relatedHeading}
             </SplitReveal>
-            <Button href={archiveUri} variant="primary" size="m">
+            <Button href={archiveUri} arrow>
               {copy.allNews}
             </Button>
           </div>

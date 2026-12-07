@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Icon from "@/components/ui/Icon";
+import Button from "@/components/ui/Button";
 import { getChromeCopy } from "@/lib/i18n/chromeCopy";
 import styles from "./PageTools.module.css";
 
@@ -35,22 +35,14 @@ export default function PageTools({ title, language = "hr", layout, label }) {
 
   return (
     <span className={`${styles.tools} ${layout === "post" ? styles.post : ""}`}>
-      <button
-        type="button"
-        className={`${styles.tool} ${styles.print}`}
-        aria-label={copy.printPage}
-        onClick={() => window.print()}
-      >
-        <Icon name="print" size={18} />
-      </button>
-      <button type="button" className={`${styles.tool} ${styles.share}`} aria-label={copy.sharePage} onClick={share}>
-        <Icon name="share" size={18} />
+      <Button variant="secondary" size="s" icon="print" className={styles.print} aria-label={copy.printPage} onClick={() => window.print()} />
+      <Button variant="secondary" size="s" icon="share" className={styles.share} aria-label={copy.sharePage} onClick={share}>
         {label && (
           <span className={styles.label} aria-hidden="true">
             {label}
           </span>
         )}
-      </button>
+      </Button>
       <span className={styles.status} role="status">
         {copied ? copy.linkCopied : ""}
       </span>

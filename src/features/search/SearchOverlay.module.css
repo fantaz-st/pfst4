@@ -39,30 +39,9 @@
   margin-bottom: var(--space-2);
 }
 
-.close {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  border: 0;
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--pfst-bijela) 12%, transparent);
-  color: var(--color-surface);
-  font: inherit;
-  font-size: var(--fs-meta);
-  font-weight: 500;
-  cursor: pointer;
-  transition: background var(--dur-hover) var(--ease-out);
-}
-
-.close:hover {
-  background: color-mix(in srgb, var(--pfst-bijela) 20%, transparent);
-}
-
 /* Below 1080px the floating nav's menu button closes the layer. */
 @media (max-width: 1080px) {
-  .close {
+  .labelRow .close {
     display: none;
   }
 }
@@ -110,19 +89,6 @@
 
 .field input::-webkit-search-cancel-button {
   display: none;
-}
-
-.clear {
-  display: grid;
-  flex: none;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 0;
-  border-radius: var(--r-pill);
-  background: var(--glass);
-  color: var(--color-surface);
-  cursor: pointer;
 }
 
 .body {
@@ -313,12 +279,12 @@
   min-height: var(--space-6);
 }
 
-.all {
+.spacer + .all {
   width: 100%;
   justify-content: space-between;
 }
 
-.all > span:first-child {
+.spacer + .all > span:first-child {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;

@@ -64,7 +64,7 @@ export default async function SearchResults({ query, language }) {
               className={styles.input}
             />
           </label>
-          <Button type="submit">{copy.searchSubmit}</Button>
+          <Button type="submit" arrow>{copy.searchSubmit}</Button>
         </form>
 
         {!term ? (

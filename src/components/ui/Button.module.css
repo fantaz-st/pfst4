@@ -1,68 +1,120 @@
+/* The site's one button (STYLEGUIDE §6 "Gumbi"). Each variant sets the
+   --btn-* properties; the rules below read them. --btn-fill is the current
+   background (normal or hover) and is inherited by the accessories, which
+   cut their rings out of it. Geometry (64/52/44, circles, optical paddings)
+   is the component's own, in literal px. */
+
 .button {
+  --btn-fill: var(--btn-bg);
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 0 var(--space-6);
+  box-sizing: border-box;
   border: 0;
   border-radius: var(--r-pill);
+  background: var(--btn-fill);
+  box-shadow: var(--btn-shadow, none);
+  color: var(--btn-fg);
   font-family: var(--font-sans);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
+  letter-spacing: -0.01em;
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
   transition:
     background var(--dur-hover) var(--ease-out),
     color var(--dur-hover) var(--ease-out),
-    box-shadow var(--dur-hover) var(--ease-out);
+    box-shadow var(--dur-hover) var(--ease-out),
+    opacity var(--dur-hover) var(--ease-out);
 }
 
-.button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+/* Hover and keyboard focus — on the button itself, or on the card link a
+   decorative (as="span") button sits in. */
+.button:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"]),
+:is(a, button):is(:hover, :focus-visible) .decorative {
+  --btn-fill: var(--btn-bg-hover);
+  --btn-line: var(--btn-line-hover);
+}
+
+.button:hover {
+  color: var(--btn-fg);
+}
+
+.decorative {
+  cursor: inherit;
 }
 
 /* ---- Sizes ---- */
 .l {
-  height: 52px;
-  font-size: var(--fs-body);
+  --btn-acc: 40px;
+  height: 64px;
+  padding: 0 28px;
+  font-size: var(--fs-body-l);
 }
 
 .m {
-  height: 48px;
-  font-size: var(--fs-small);
+  --btn-acc: 32px;
+  height: 52px;
+  padding: 0 var(--space-6);
+  font-size: var(--fs-body);
 }
 
 .s {
+  --btn-acc: 28px;
   height: 44px;
+  padding: 0 18px;
   font-size: var(--fs-small);
 }
 
-/* With an arrow the circle sits close to the right edge. */
+.icon {
+  flex: none;
+}
+
+.label {
+  min-width: 0;
+}
+
+/* Icon only: a circle. */
+.iconOnly {
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+/* ---- Arrow circle: close to the right edge, turns −45° on hover ---- */
 .withArrow.l {
-  padding-right: var(--space-2);
+  padding-right: 10px;
 }
 
 .withArrow.m {
-  padding-right: 5px;
-  padding-left: 20px;
+  padding-right: 7px;
 }
 
 .withArrow.s {
   padding-right: 6px;
-  padding-left: 18px;
 }
 
-/* ---- Arrow circle ---- */
 .arrow {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
+  border-radius: var(--r-pill);
+  background: var(--btn-circle-bg);
+  color: var(--btn-circle-fg);
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.l .arrow {
+  width: 44px;
+  height: 44px;
+}
+
+.m .arrow {
   width: 38px;
   height: 38px;
-  border-radius: var(--r-pill);
-  transition: transform var(--dur-hover) var(--ease-out);
 }
 
 .s .arrow {
@@ -70,99 +122,28 @@
   height: 32px;
 }
 
-.button:is(:hover, :focus-visible) .arrow {
+.button:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"]) .arrow,
+:is(a, button):is(:hover, :focus-visible) .decorative .arrow {
   transform: rotate(-45deg);
 }
 
-/* ---- Variants ---- */
-.primary {
-  background: var(--color-primary);
-  color: var(--color-surface);
-}
-
-.primary .arrow {
-  background: var(--color-surface);
-  color: var(--color-primary);
-}
-
-.primary:hover {
-  background: var(--color-primary-hover);
-}
-
-.white {
-  background: var(--color-surface);
-  color: var(--color-text);
-}
-
-.white .arrow {
-  background: var(--color-primary);
-  color: var(--color-surface);
-}
-
-/* Text on plava is always modra (STYLEGUIDE §2). */
-.accent {
-  background: var(--color-accent);
-  color: var(--color-text);
-}
-
-.accent .arrow {
-  background: var(--color-primary);
-  color: var(--color-surface);
-}
-
-.accent:hover {
-  background: var(--color-accent-hover);
-}
-
-.outline {
-  background: transparent;
-  color: var(--color-text);
-  box-shadow: inset 0 0 0 1px var(--color-line-strong);
-}
-
-.outline:hover {
-  box-shadow: inset 0 0 0 1px var(--color-primary);
-}
-
-.outline .arrow {
-  background: var(--color-bg);
-  color: var(--color-text);
-}
-
-/* Glass sits only over photos or modra, so its focus ring is white. */
-.glass {
-  background: var(--glass);
-  color: var(--color-surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.glass:hover {
-  background: color-mix(in srgb, var(--pfst-bijela) 24%, transparent);
-}
-
-.glass .arrow {
-  background: var(--color-surface);
-  color: var(--color-primary);
-}
-
-.glass:focus-visible,
-.white:focus-visible {
-  outline-color: var(--color-surface);
-}
-
-/* ---- With an accessory (ButtonThumbs, ButtonBadge, ButtonFaces,
-   ButtonCodes): 64px, r18, modra (dark) or white (light). On hover a fine
-   dot texture lies over the background. ---- */
+/* ---- With an accessory: the extra sits close to the right edge ---- */
 .withAccessory {
-  height: 64px;
   gap: var(--space-4);
-  padding: 0 10px 0 var(--space-6);
-  border-radius: 18px;
-  font-size: var(--fs-body-l);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  background-size: 7px 7px;
+}
+
+.withAccessory.l {
+  padding-right: 12px;
+}
+
+.withAccessory.m {
+  gap: var(--space-3);
+  padding-right: 10px;
+}
+
+.withAccessory.s {
+  gap: 10px;
+  padding-right: 8px;
 }
 
 .accessory {
@@ -171,32 +152,151 @@
   align-items: center;
 }
 
-.dark {
-  background-color: var(--color-primary);
-  color: var(--color-surface);
-  box-shadow:
+/* ---- Variants ---- */
+.primary {
+  --btn-bg: var(--color-primary);
+  --btn-bg-hover: var(--color-primary-hover);
+  --btn-fg: var(--color-surface);
+  --btn-ring: var(--btn-fill);
+  /* Text on plava is always modra (STYLEGUIDE §2). */
+  --btn-circle-bg: var(--color-accent);
+  --btn-circle-fg: var(--color-text);
+  --btn-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--pfst-bijela) 16%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--color-deep) 50%, transparent),
     0 12px 24px -10px color-mix(in srgb, var(--color-primary) 55%, transparent);
 }
 
-.dark:is(:hover, :focus-visible) {
-  background-image: radial-gradient(color-mix(in srgb, var(--pfst-bijela) 18%, transparent) 1px, transparent 1.5px);
+.secondary {
+  --btn-bg: transparent;
+  --btn-bg-hover: transparent;
+  --btn-line: var(--color-line-strong);
+  --btn-line-hover: var(--color-primary);
+  --btn-fg: var(--color-text);
+  --btn-ring: var(--color-bg);
+  --btn-circle-bg: var(--color-primary);
+  --btn-circle-fg: var(--color-surface);
+  --btn-shadow: inset 0 0 0 1px var(--btn-line);
 }
 
-.light {
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  box-shadow:
-    inset 0 -1px 0 color-mix(in srgb, var(--color-primary) 12%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--pfst-bijela) 60%, transparent);
+.soft {
+  --btn-bg: var(--tint-modra-2);
+  --btn-bg-hover: var(--tint-modra-1);
+  --btn-fg: var(--color-text);
+  --btn-ring: var(--btn-fill);
+  --btn-circle-bg: var(--color-primary);
+  --btn-circle-fg: var(--color-surface);
 }
 
-.light:is(:hover, :focus-visible) {
-  background-image: radial-gradient(color-mix(in srgb, var(--color-primary) 16%, transparent) 1px, transparent 1.5px);
+/* On modra: white, modra circle; the focus ring turns white. */
+.white {
+  --btn-bg: var(--color-surface);
+  --btn-bg-hover: var(--tint-plava-3);
+  --btn-fg: var(--color-text);
+  --btn-ring: var(--btn-fill);
+  --btn-circle-bg: var(--color-primary);
+  --btn-circle-fg: var(--color-surface);
+  --btn-shadow: 0 0 0 1px color-mix(in srgb, var(--pfst-bijela) 60%, transparent);
+  --focus-ring: var(--color-surface);
 }
 
-/* The light version sits on modra (footer), like .white. */
-.light:focus-visible {
-  outline-color: var(--color-surface);
+/* Only over a photo, a video or modra. */
+.glass {
+  --btn-bg: var(--glass);
+  --btn-bg-hover: color-mix(in srgb, var(--pfst-bijela) 24%, transparent);
+  --btn-fg: var(--color-surface);
+  --btn-ring: var(--color-surface);
+  --btn-circle-bg: var(--color-surface);
+  --btn-circle-fg: var(--color-text);
+  --focus-ring: var(--color-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Text: no fill; underlined on hover, the arrow moves along. Keeps the
+   44px touch target. */
+.text {
+  --btn-bg: transparent;
+  --btn-bg-hover: transparent;
+  --btn-fg: var(--color-text);
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  gap: var(--space-2);
+}
+
+.text.withArrow {
+  padding: 0;
+}
+
+.text .arrow {
+  width: auto;
+  height: auto;
+  background: none;
+  color: inherit;
+}
+
+.text:is(:hover, :focus-visible) .label,
+:is(a, button):is(:hover, :focus-visible) .text.decorative .label {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.text:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"]) .arrow,
+:is(a, button):is(:hover, :focus-visible) .text.decorative .arrow {
+  transform: translateX(3px);
+}
+
+/* ---- Disabled and loading ---- */
+.button:disabled,
+.button[aria-disabled="true"] {
+  --btn-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.secondary:disabled,
+.secondary[aria-disabled="true"] {
+  --btn-shadow: inset 0 0 0 1px var(--color-line-strong);
+}
+
+/* Loading keeps the button's full colour; only the spinner says it is busy. */
+.button.loading {
+  cursor: progress;
+  opacity: 1;
+}
+
+.primary.loading {
+  --btn-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--pfst-bijela) 16%, transparent),
+    0 12px 24px -10px color-mix(in srgb, var(--color-primary) 55%, transparent);
+}
+
+.spinner {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--r-pill);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .arrow {
+    transition: none;
+  }
 }

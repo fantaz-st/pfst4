@@ -43,7 +43,7 @@ export default function SiteFooter({ language = "hr" }) {
         <div className={styles.wrap}>
           <div className={styles.top}>
             <Brand language={language} size="l" />
-            <Button href={ENROLL_URL} variant="white" accessory={deadline && <ButtonBadge>{deadline}</ButtonBadge>} accessoryLabel={deadline}>
+            <Button href={ENROLL_URL} variant="white" size="l" arrow={!deadline} accessory={deadline && <ButtonBadge>{deadline}</ButtonBadge>} accessoryLabel={deadline}>
               {copy.enroll}
             </Button>
           </div>

@@ -19,15 +19,5 @@
 
 .exit {
   display: inline-flex;
-  align-items: center;
-  height: 44px;
-  padding: 0 18px;
   border-radius: var(--r-pill);
-  background: var(--color-accent);
-  color: var(--color-text);
-  transition: background var(--dur-hover) var(--ease-out);
-}
-
-.exit:hover {
-  background: var(--color-accent-hover);
 }

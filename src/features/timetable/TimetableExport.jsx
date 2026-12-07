@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Icon from "@/components/ui/Icon";
+import Button from "@/components/ui/Button";
 import styles from "./TimetableExport.module.css";
 
 /**
@@ -55,14 +55,12 @@ export default function TimetableExport({ targetId, filename }) {
 
   return (
     <div className={styles.actions}>
-      <button type="button" className={styles.action} onClick={() => window.print()}>
-        <Icon name="print" size={18} />
+      <Button variant="secondary" size="s" icon="print" className={styles.action} onClick={() => window.print()}>
         Ispiši / PDF
-      </button>
-      <button type="button" className={styles.action} onClick={saveImage} disabled={busy} aria-busy={busy}>
-        <Icon name="download" size={18} />
+      </Button>
+      <Button variant="secondary" size="s" icon="download" className={styles.action} onClick={saveImage} loading={busy}>
         {busy ? "Spremam…" : "Spremi sliku"}
-      </button>
+      </Button>
     </div>
   );
 }

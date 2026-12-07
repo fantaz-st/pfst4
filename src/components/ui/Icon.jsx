@@ -8,6 +8,7 @@ const PICTO = 1.5;
 const ICONS = {
   // ---- Interface ----
   arrow: { stroke: UI, shape: <path d="M5 12h14M13 6l6 6-6 6" /> },
+  arrowBack: { stroke: UI, shape: <path d="M19 12H5M11 6l-6 6 6 6" /> },
   chevronDown: { stroke: UI, shape: <path d="M6 9l6 6 6-6" /> },
   search: {
     stroke: UI,

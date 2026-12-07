@@ -318,7 +318,7 @@ export default function MobileMenu({
         </nav>
 
         <div className={styles.bottom}>
-          {/* <Button href={ENROLL_URL} variant="accent" className={styles.enroll}>
+          {/* <Button href={ENROLL_URL} arrow className={styles.enroll}>
             {copy.enroll}
           </Button> */}
           <div className={styles.utility}>

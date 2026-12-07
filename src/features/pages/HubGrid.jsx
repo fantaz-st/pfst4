@@ -38,7 +38,7 @@ export default function HubGrid({ pages, language = "hr" }) {
                 {item.label}
               </span>
             ))}
-            <Button href={help.href} variant="white" size="m">
+            <Button href={help.href} variant="white" arrow>
               {copy.helpCta}
             </Button>
           </div>

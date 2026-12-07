@@ -2,10 +2,18 @@ import Image from "next/image";
 import styles from "./ButtonAccessories.module.css";
 
 /*
- * Accessories for <Button accessory={…}>. Server Components, markup and CSS
- * only: the button's data-accessory attribute (dark / light) picks the
- * colours and its :hover / :focus-visible drives the motion. Button wraps
- * them in aria-hidden, so anything they say must also go in accessoryLabel.
+ * Smart extras for <Button accessory={…}> (design "Pametni gumbi").
+ * Server Components, markup and CSS only: the button's data-button-tone
+ * (dark → white extras, light → modra extras) picks the colours, its size
+ * the dimensions, and its :hover / :focus-visible drives the motion.
+ * Button wraps them in aria-hidden, so anything they say must also go in
+ * accessoryLabel.
+ *
+ * Pairings from the design: primary + ButtonThumbs ("Sve novosti"),
+ * secondary + ButtonBadge ("Učitaj još +15", "Svi studiji 4"),
+ * soft + ButtonBadge dot ("Natječaji • 3 otvorena"), soft + ButtonFaces
+ * ("Konzultacije"), primary + ButtonCodes ("Tečajevi"), white / glass +
+ * ButtonBadge ("Upiši se do [ROK]").
  */
 
 /** 2–3 photos ({ src, alt }) that fan out on hover. */
@@ -19,7 +27,8 @@ export function ButtonThumbs({ images = [] }) {
   );
 }
 
-/** A pill ("+15", "do 15. 07. 2027."), optionally with a plava dot. */
+/** A pill ("+15", "do 15. 07. 2027."), optionally with a plava dot; a
+ *  single digit ("4") makes a circle. */
 export function ButtonBadge({ children, dot = false }) {
   return (
     <span className={styles.badge}>

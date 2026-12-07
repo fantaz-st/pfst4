@@ -291,18 +291,6 @@
   margin: 0;
 }
 
-.root .clear {
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--r-pill);
-  background: transparent;
-  color: var(--color-text);
-  font: inherit;
-  font-size: var(--fs-small);
-  font-weight: 600;
-  cursor: pointer;
-}
 
 /* ---- Below 900px: filters scroll sideways, rows stack ---- */
 @media (max-width: 900px) {

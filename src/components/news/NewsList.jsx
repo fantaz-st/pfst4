@@ -223,12 +223,7 @@ export default function NewsList({
         </ul>
         {pageInfo.hasNextPage && (
           <div className={styles.more}>
-            <Button
-              variant="outline"
-              onClick={loadMore}
-              disabled={isPending}
-              aria-busy={isPending}
-            >
+            <Button variant="secondary" onClick={loadMore} loading={isPending}>
               {isPending ? copy.loading : copy.loadMore}
             </Button>
           </div>
@@ -324,16 +319,8 @@ export default function NewsList({
 
       {pageInfo.hasNextPage && (
         <div className={styles.pager}>
-          <Button
-            variant="primary"
-            size="m"
-            arrow={false}
-            onClick={loadMore}
-            disabled={isPending}
-            aria-busy={isPending}
-          >
+          <Button variant="secondary" onClick={loadMore} loading={isPending}>
             {isPending ? copy.loading : copy.olderPosts}
-            <Icon name="chevronDown" size={18} />
           </Button>
           <span>{copy.loadedPosts(posts.length)}</span>
         </div>
