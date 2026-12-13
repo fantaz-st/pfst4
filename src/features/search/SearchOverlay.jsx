@@ -8,7 +8,7 @@ import Icon from "@/components/ui/Icon";
 import { gsap, MOTION_OK, EASE } from "@/components/motion/gsap";
 import { getLenis } from "@/components/motion/lenisStore";
 import { getChromeCopy } from "@/lib/i18n/chromeCopy";
-import { formatDate } from "@/lib/format";
+import PostDate from "@/components/ui/PostDate";
 import { trapTab } from "@/lib/focusTrap";
 import { fold } from "@/lib/fold";
 import { EMPTY_LIST, KEYS, clearHistory, forgetSearch, rememberSearch, useStored } from "@/lib/personal";
@@ -316,7 +316,7 @@ export default function SearchOverlay({ ref, open, onClose, language, frequent }
                             <span className={styles.postTitle}>
                               <Highlight text={post.title} term={term} />
                             </span>
-                            <span className={`${styles.meta} num`}>{formatDate(post.date, language)}</span>
+                            <PostDate date={post.date} dateGmt={post.dateGmt} language={language} className={`${styles.meta} num`} />
                           </span>
                           <span className={styles.chevron} aria-hidden="true">
                             <Icon name="arrow" size={16} />

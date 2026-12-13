@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { NEWS_ARCHIVE_URI, getPostCategories } from "@/lib/posts";
-import { formatDate } from "@/lib/format";
+import PostDate from "@/components/ui/PostDate";
 import Photo from "@/components/ui/Photo";
-import Chip from "@/components/ui/Chip";
-import Icon from "@/components/ui/Icon";
 import ArrowCircle from "@/components/ui/ArrowCircle";
 import Button from "@/components/ui/Button";
 import { ButtonThumbs } from "@/components/ui/ButtonAccessories";
@@ -12,7 +10,6 @@ import NewsSlider, { NewsSliderControls, NewsSliderViewport } from "./NewsSlider
 
 export default function FeaturedNews({ copy, language, posts, featuredSlug }) {
   const archive = NEWS_ARCHIVE_URI[language];
-  const [lead, ...rest] = posts;
   // Photos of the first three posts on "Sve novosti" (decorative).
   const thumbs = posts
     .map((post) => post.featuredImage?.node)
@@ -45,8 +42,7 @@ export default function FeaturedNews({ copy, language, posts, featuredSlug }) {
           <NewsSlider>
             {head(<NewsSliderControls prevLabel={copy.newsPrev} nextLabel={copy.newsNext} className={styles.sliderControls} />)}
             <NewsSliderViewport label={copy.highlightsTitle}>
-              {lead && <FeaturedCard post={lead} language={language} featuredSlug={featuredSlug} fallbackLabel={copy.categoryFallback} featured />}
-              {rest.map((post) => (
+              {posts.map((post) => (
                 <FeaturedCard key={post.id} post={post} language={language} featuredSlug={featuredSlug} fallbackLabel={copy.categoryFallback} />
               ))}
               <Link href={archive} className={styles.archiveCard}>
@@ -67,36 +63,50 @@ export default function FeaturedNews({ copy, language, posts, featuredSlug }) {
   );
 }
 
-function FeaturedCard({ post, language, featuredSlug, fallbackLabel, featured = false }) {
+// "Ime Prezime" → "IP"; one word → its first letter.
+function initialsOf(name) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0].toUpperCase())
+    .join("");
+}
+
+function FeaturedCard({ post, language, featuredSlug, fallbackLabel }) {
   const category = getPostCategories(post, featuredSlug)[0];
   const image = post.featuredImage?.node;
+  const author = post.author?.node?.name?.trim();
 
-  // Photo on top, the same height on every card so the strip lines up;
-  // then chip + date, then the title. The lead card is only wider.
+  // Portrait photo (5 tall : 4 wide, set on the wrapper — Photo fills it);
+  // category left and date right; the title; the author.
+  // Every card is the same width.
   return (
-    <Link href={post.uri} className={featured ? `${styles.newsCard} ${styles.leadCard}` : styles.newsCard}>
+    <Link href={post.uri} className={styles.newsCard}>
       <span className={styles.newsPhoto}>
         <Photo
           src={image?.sourceUrl}
           alt={image?.altText ?? ""}
-          sizes={featured ? "(max-width: 720px) 85vw, 680px" : "(max-width: 720px) 75vw, 360px"}
+          sizes="(max-width: 720px) 300px, 420px"
           fallback="wall"
           seed={post.id ?? post.uri}
           zoom
         />
       </span>
       <span className={styles.newsMeta}>
-        <Chip tone="white" className={styles.newsChip}>
-          {category?.name ?? fallbackLabel}
-        </Chip>
-        <time dateTime={post.date} className="num">
-          {formatDate(post.date, language)}
-        </time>
+        <span>{category?.name ?? fallbackLabel}</span>
+        <PostDate date={post.date} dateGmt={post.dateGmt} language={language} className="num" />
       </span>
-      <span className={styles.newsTitle}>
-        {post.title}
-        <Icon name="arrow" size={18} className={styles.titleArrow} />
-      </span>
+      <span className={styles.newsTitle}>{post.title}</span>
+      {author && (
+        <span className={styles.newsAuthor}>
+          {/* Initials, not the Gravatar: no third-party request before consent. */}
+          <span className={styles.avatar} aria-hidden="true">
+            {initialsOf(author)}
+          </span>
+          {author}
+        </span>
+      )}
     </Link>
   );
 }

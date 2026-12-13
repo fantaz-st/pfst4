@@ -48,10 +48,11 @@
   gap: var(--space-6);
 }
 
-/* ---- Cards: photo (same height on every card), chip + date, title ---- */
+/* ---- Cards: portrait photo (4:5), category + date, title, author ----
+   Every card is the same width; the archive card is as tall as the photos. */
 .newsCard,
 .archiveCard {
-  --photo-h: 360px;
+  --card-w: 420px;
 
   position: relative;
   display: flex;
@@ -60,20 +61,16 @@
 }
 
 .newsCard {
-  width: 360px;
-  gap: var(--space-4);
+  width: var(--card-w);
+  gap: var(--space-3);
   color: var(--color-text);
-}
-
-.leadCard {
-  width: 680px;
 }
 
 .newsPhoto {
   position: relative;
   display: block;
-  width: 100%;
-  height: var(--photo-h);
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--space-1);
   overflow: hidden;
   border-radius: var(--r-card);
   clip-path: inset(0 round var(--r-card));
@@ -82,35 +79,57 @@
 
 .newsMeta {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
   color: var(--color-text-muted);
-  font-size: var(--fs-meta);
+  font-size: var(--fs-small);
   font-weight: 500;
 }
 
-/* Up to three lines, and always the room of three, so the cards end level
-   whatever the title length. */
+/* Two lines, and always the room of two, so the author rows line up. */
 .newsTitle {
   display: -webkit-box;
-  min-height: calc(3 * 1.25em);
-  margin-top: calc(-1 * var(--space-1));
+  min-height: calc(2 * 1.3em);
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   font-size: var(--fs-title-m);
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.3;
   letter-spacing: -0.025em;
   transition: transform 0.6s var(--ease-out);
 }
 
-/* As tall as the photos, so it lines up with them. */
+.newsAuthor {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+/* Initials avatar, 32px circle. */
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
 .archiveCard {
   width: 320px;
-  height: var(--photo-h);
+  height: calc(var(--card-w) * 5 / 4);
   justify-content: space-between;
   padding: 30px;
   border-radius: var(--r-card);
@@ -138,8 +157,7 @@
   color: var(--color-text-muted);
 }
 
-/* ---- Hover / focus: frame pulls in, photo zooms, arrow after the title,
-   chip turns modra (same as features/news/NewsCard) ---- */
+/* ---- Hover / focus: frame pulls in, photo zooms, title slides in ---- */
 .newsCard:is(:hover, :focus-visible) .newsPhoto img {
   transform: scale(1.06);
 }
@@ -148,35 +166,8 @@
   clip-path: inset(10px round 16px);
 }
 
-.titleArrow {
-  display: inline-block;
-  margin-left: 6px;
-  vertical-align: -2px;
-  opacity: 0;
-  transform: translateX(-10px);
-  transition:
-    opacity 0.4s,
-    transform 0.6s var(--ease-out);
-}
-
 .newsCard:is(:hover, :focus-visible) .newsTitle {
   transform: translateX(6px);
-}
-
-.newsCard:is(:hover, :focus-visible) .titleArrow {
-  opacity: 1;
-  transform: none;
-}
-
-.newsChip {
-  transition:
-    background var(--dur-hover) var(--ease-out),
-    color var(--dur-hover) var(--ease-out);
-}
-
-.newsCard:is(:hover, :focus-visible) .newsChip {
-  background: var(--color-primary);
-  color: var(--color-surface);
 }
 
 .archiveCard > span:last-child {
@@ -204,21 +195,17 @@
 
   .newsCard,
   .archiveCard {
-    --photo-h: 300px;
-
-    width: 300px;
+    --card-w: 300px;
   }
 
-  .leadCard {
-    width: 320px;
+  .archiveCard {
+    width: var(--card-w);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .newsPhoto,
   .newsTitle,
-  .titleArrow,
-  .newsChip,
   .archiveCard > span:last-child {
     transition: none;
   }

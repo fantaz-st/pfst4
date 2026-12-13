@@ -2,7 +2,7 @@ import Link from "next/link";
 import Chip from "@/components/ui/Chip";
 import Photo from "@/components/ui/Photo";
 import Icon from "@/components/ui/Icon";
-import { formatDate } from "@/lib/format";
+import PostDate from "@/components/ui/PostDate";
 import { getPostCategories } from "@/lib/posts";
 import styles from "./NewsCard.module.css";
 
@@ -37,9 +37,7 @@ export default function NewsCard({
         zoom
       />
       <span className={styles.meta}>
-        <time dateTime={post.date} className={`${styles.date} num`}>
-          {formatDate(post.date, language)}
-        </time>
+        <PostDate date={post.date} dateGmt={post.dateGmt} language={language} className={`${styles.date} num`} />
         {category && (
           <Chip tone={chipTone} className={styles.chip}>
             {category.name}

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Photo from "@/components/ui/Photo";
 import Button from "@/components/ui/Button";
 import { formatDate } from "@/lib/format";
+import PostDate from "@/components/ui/PostDate";
 import { excerptText, getPostCategories } from "@/lib/posts";
 import styles from "./HomeNewsRows.module.css";
 
@@ -151,9 +152,7 @@ export default function HomeNewsRows({ posts, featuredSlug, language, labels }) 
             <span className={styles.leadMeta}>
               <span className={styles.leadCategory}>{categoryOf(lead)}</span>
               {lead.isNew && <span className={styles.new}>{labels.new}</span>}
-              <time dateTime={lead.date} className="num">
-                {formatDate(lead.date, language)}
-              </time>
+              <PostDate date={lead.date} dateGmt={lead.dateGmt} language={language} className="num" />
             </span>
             <span className={styles.leadTitle}>{lead.title}</span>
             {excerptText(lead.excerpt) && <span className={styles.leadExcerpt}>{excerptText(lead.excerpt)}</span>}

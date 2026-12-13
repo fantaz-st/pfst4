@@ -2,7 +2,7 @@ import Link from "next/link";
 import Hero from "@/components/layout/Hero";
 import Button from "@/components/ui/Button";
 import Photo from "@/components/ui/Photo";
-import { formatDate } from "@/lib/format";
+import PostDate from "@/components/ui/PostDate";
 import styles from "./HomeHeroVideo.module.css";
 
 /**
@@ -48,9 +48,7 @@ export default function HomeHeroVideo({ copy, language, latest }) {
             <Photo src={image?.sourceUrl} alt="" sizes="64px" fallback="wall" seed={latest.id} />
           </span>
           <span className={styles.latestText}>
-            <time dateTime={latest.date} className={`num ${styles.latestDate}`}>
-              {formatDate(latest.date, language)}
-            </time>
+            <PostDate date={latest.date} dateGmt={latest.dateGmt} language={language} className={`num ${styles.latestDate}`} />
             <span className={styles.latestTitle}>{latest.title}</span>
           </span>
         </Link>

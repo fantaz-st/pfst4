@@ -80,6 +80,7 @@ export async function GET(request) {
     title: decode(post.title),
     uri: post.uri,
     date: post.date,
+    dateGmt: post.dateGmt,
   }));
 
   return Response.json({ pages, posts });

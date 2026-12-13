@@ -7,7 +7,7 @@ import Chip from "@/components/ui/Chip";
 import NewsCard from "@/features/news/NewsCard";
 import RecordVisit from "@/features/personal/RecordVisit";
 import { getGoalIcon, sortByGoalNumber } from "@/features/news/ciljevi";
-import { formatDate } from "@/lib/format";
+import PostDate from "@/components/ui/PostDate";
 import { getNodeLanguage } from "@/lib/i18n/language";
 import { buildNewsWhere, getFeaturedCategorySlug, getPostCategories, getRelatedPosts } from "@/lib/wp/news";
 import { NEWS_POSTS } from "@/lib/wp/queries";
@@ -109,9 +109,7 @@ export default async function PostView({ node }) {
         image={coverImage}
         meta={
           <>
-            <time dateTime={node.date} className="num">
-              {formatDate(node.date, language)}
-            </time>
+            <PostDate date={node.date} dateGmt={node.dateGmt} language={language} className="num" />
             {author && ` · ${author}`} · {copy.readingTime(readingTime)}
           </>
         }
