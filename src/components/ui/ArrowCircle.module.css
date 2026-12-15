@@ -31,12 +31,12 @@
 
 .light {
   background: var(--color-bg);
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 .white {
   background: var(--color-surface);
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 .primary {
@@ -47,7 +47,7 @@
 /* Text on plava is always modra. */
 .accent {
   background: var(--color-accent);
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 /* Reacts to the control it lives in. */

@@ -69,10 +69,6 @@ export default function QuickLinks({ language, copy, marquee, stats = {} }) {
       <div className={styles.wrap}>
         <div className={styles.sectionHead}>
           <div className={styles.sectionHeadLeft}>
-            {/* <span className={styles.eyebrow}>
-              <span />
-              {copy.quickEyebrow}
-            </span> */}
             <h2 id="home-quick-title" className={styles.sectionTitle}>
               {copy.quickTitle}
             </h2>

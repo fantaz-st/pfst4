@@ -26,7 +26,7 @@
   height: 100dvh;
   overflow: hidden;
   background: var(--color-surface);
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 .top {
@@ -108,7 +108,7 @@
   overflow: hidden;
   border-radius: var(--r-pill);
   background: var(--tint-plava-3);
-  color: var(--color-text);
+  color: var(--color-primary);
   font-size: var(--fs-meta);
   font-weight: 600;
   text-overflow: ellipsis;
@@ -257,7 +257,7 @@
 
 .m3:hover {
   background: var(--color-bg);
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 .m3[aria-current="page"],
@@ -265,7 +265,7 @@
 .m1[aria-current="page"],
 .rowLink[aria-current="page"] {
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 /* ---- Bottom ---- */
@@ -305,7 +305,7 @@
 
 .utility a:hover,
 .currentLanguage {
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 .flags {

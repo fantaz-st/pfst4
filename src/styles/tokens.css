@@ -17,9 +17,12 @@
   --color-bg: #f1f4f8; /* page background */
   --color-bg-hover: #e3e9f1; /* hover on grey (--color-bg) controls — icon buttons, chips, tools */
   --color-surface: #ffffff; /* cards, tiles, panels */
-  --color-text: var(--pfst-modra); /* 14.2:1 on white */
-  --color-text-muted: #4f5b73; /* 6.8:1 on white, 6.2:1 on bg */
-  --color-text-muted-2: #3f4b63; /* 8.8:1 on white */
+  /* Reading text is ink; modra is the brand: headings, buttons, links and
+     the active filter chip (--color-heading / --color-primary). */
+  --color-text: #0e1a33; /* 17.3:1 on white, 15.7:1 on bg */
+  --color-text-muted: #5c6370; /* neutral grey · 6.05:1 on white, 5.48:1 on bg */
+  --color-text-muted-2: #3f4550; /* neutral grey · 9.6:1 on white, 8.7:1 on bg */
+  --color-heading: var(--pfst-modra); /* section headings, statement · 14.2:1 on white */
   --color-text-on-dark: #b4c2dd; /* 7.9:1 on modra */
   --color-label-on-dark: #93a6cc; /* 5.8:1 on modra */
   --color-text-on-dark-strong: #cdd7ea;
@@ -57,7 +60,8 @@
 
   --fs-hero: clamp(48px, 7.4vw, 120px); /* lh .90 · ls -.04em · 600 */
   --fs-page-title: clamp(36px, 6.4vw, 96px); /* inner page H1 · lh .92 · ls -.04em · 600 · 36px min so long words (Brodostrojarstvo) fit a phone */
-  --fs-h2: clamp(40px, 5vw, 76px); /* lh .95 · ls -.035em · 600 */
+  --fs-h2: clamp(36px, 4.5vw, 68px); /* section headings · lh --lh-h2 · ls -.035em · 600 */
+  --lh-h2: 1.02;
   --fs-statement: clamp(32px, 4vw, 62px); /* lh 1.04 · ls -.035em · 600 */
   --fs-h3: clamp(32px, 3.5vw, 52px); /* lh .98 · ls -.035em · 600 */
   --fs-title-l: 34px; /* lh 1 · ls -.035em · 600 */

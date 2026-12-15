@@ -11,7 +11,7 @@ export default function CallsToAction({ copy, language }) {
   return (
     <section className={styles.ctaSection} aria-label={copy.ctaSectionLabel}>
       <div className={styles.ctaGrid}>
-        <AdmissionsCard href={admissionsHref} label={copy.ctaLabel} title={copy.ctaTitle} lead={copy.ctaLead} cta={copy.allAdmissions} />
+        <AdmissionsCard href={admissionsHref} title={copy.ctaTitle} lead={copy.ctaLead} cta={copy.allAdmissions} />
         <Link href={trainingHref} className={styles.trainingCard} data-home-clip data-delay={0.15}>
           <Photo
             className={styles.trainingPhoto}
@@ -22,7 +22,6 @@ export default function CallsToAction({ copy, language }) {
           />
           <span className={styles.trainingPanel}>
             <span>
-              <span className={styles.trainingLabel}>{copy.training}</span>
               <span className={styles.trainingTitle}>{copy.trainingHeadline}</span>
               <span className={styles.trainingLead}>{copy.trainingLead}</span>
             </span>

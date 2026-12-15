@@ -14,9 +14,11 @@ import { getQuickStats } from "./quickStats";
 import FeaturedNews from "./FeaturedNews";
 
 const EMPTY_POSTS = { nodes: [] };
-// Featured posts to fetch: the slider shows the first six with a photo, the
-// news rows mix in the first seven.
+// Featured posts to fetch: the slider shows the first six with a photo.
 const FEATURED_COUNT = 15;
+// Recent posts for "Ostale novosti". Featured posts are dropped from it
+// (they are in the slider), so fetch more than the list shows at first.
+const RECENT_COUNT = 40;
 
 const COPY = {
   hr: {
@@ -28,7 +30,6 @@ const COPY = {
     exploreStudies: "Istraži studije",
     admissions: "Upisi",
     newLabel: "Novo",
-    quickEyebrow: "Brzi pristup",
     quickTitle: "Najposjećenije stranice",
     quickLead: "Raspored, ispitni rokovi, konzultacije i ostalo što studenti i nastavnici najčešće traže.",
     training: "Trening centar",
@@ -55,12 +56,12 @@ const COPY = {
       ".",
     ],
     about: "O fakultetu",
-    studyEyebrow: "Studiji",
     studyTitle: "Studiji",
     studyLead: "Studiji usklađeni s međunarodnim pomorskim standardima.",
     studyPrograms: [
       {
         title: "Pomorska nautika",
+        abbr: "PN",
         href: "/nastava/studiji/prijediplomski-studiji/pomorska-nautika",
         photo: "[FOTO: BRODSKI MOST]",
         description: "Za buduće časnike palube i zapovjednike broda - navigacija, upravljanje brodom i sigurnost plovidbe.",
@@ -68,6 +69,7 @@ const COPY = {
       },
       {
         title: "Brodostrojarstvo",
+        abbr: "BS",
         href: "/nastava/studiji/prijediplomski-studiji/brodostrojarstvo",
         photo: "[FOTO: STROJARNICA]",
         description: "Za buduće časnike i upravitelje stroja - brodski pogonski sustavi, energetika i održavanje.",
@@ -75,6 +77,7 @@ const COPY = {
       },
       {
         title: "Pomorske elektrotehničke i informatičke tehnologije",
+        abbr: "PEIT",
         short: "Elektrotehnika i IT",
         href: "/nastava/studiji/prijediplomski-studiji/pomorske-elektrotehnicke-i-informaticke-tehnologije",
         photo: "[FOTO: LABORATORIJ]",
@@ -83,6 +86,7 @@ const COPY = {
       },
       {
         title: "Pomorski menadžment",
+        abbr: "PM",
         href: "/nastava/studiji/prijediplomski-studiji/pomorski-menadzment",
         photo: "[FOTO: LUKA]",
         description: "Upravljanje lukama, brodarskim tvrtkama i logistikom - poslovna znanja za pomorsko gospodarstvo.",
@@ -91,6 +95,7 @@ const COPY = {
       {
         // TODO: confirm the page URI in WordPress.
         title: "Pomorske tehnologije jahta i marina",
+        abbr: "PTJM",
         short: "Jahte i marine",
         href: "/nastava/studiji/prijediplomski-studiji/pomorske-tehnologije-jahta-i-marina",
         photo: "[FOTO: MARINA]",
@@ -98,16 +103,13 @@ const COPY = {
         src: "/images/studies-banners/marina.webp",
       },
     ],
-    otherEyebrow: "Obavijesti",
     otherTitle: "Ostale novosti",
     otherLead: "Službene obavijesti, natječaji i najave događanja.",
     newsFilters: "Filtriraj novosti",
     all: "Sve",
-    featured: "Istaknuto",
     emptyNews: "Trenutačno nema novosti.",
     showMore: "Prikaži još obavijesti",
     fewer: "Prikaži manje",
-    ctaLabel: "Upisi",
     ctaTitle: "Upiši Pomorski!",
     ctaLead: "Zanima te more, brodovi ili tehnologija koja ih pokreće? Ovdje su studijski programi, uvjeti upisa, važni datumi i upute za prijavu, bez traženja po cijelom webu.",
     allAdmissions: "Sve o upisima",
@@ -116,7 +118,6 @@ const COPY = {
     trainingPhoto: "[FOTO: TRENING CENTAR]",
     trainingPhotoSrc: "/images/trening centar PFST 2.webp",
     ctaSectionLabel: "Upisi i Trening centar",
-    eyebrow: "Sveučilište u Splitu",
     categoryFallback: "Obavijesti",
     timetableDays: ["PON", "UTO", "SRI", "ČET", "PET"],
   },
@@ -128,7 +129,6 @@ const COPY = {
     exploreStudies: "Explore studies",
     admissions: "Admissions",
     newLabel: "New",
-    quickEyebrow: "Quick access",
     quickTitle: "Frequently visited pages",
     quickLead: "[QUICK ACCESS INTRODUCTION — TO BE PROVIDED]",
     training: "Training centre",
@@ -140,12 +140,12 @@ const COPY = {
     noHighlights: "There are no featured news items at this time.",
     statement: "[FACULTY STATEMENT — TO BE PROVIDED]",
     about: "About the Faculty",
-    studyEyebrow: "Studies",
     studyTitle: "Study programmes",
     studyLead: "Study programmes aligned with international maritime standards.",
     studyPrograms: [
       {
         title: "Nautical Studies",
+        abbr: "NS",
         href: "/en/studies/undergraduate-studies/nautical-studies",
         photo: "[PHOTO: SHIP BRIDGE]",
         description: "For future deck officers and masters – navigation, ship handling and safety at sea.",
@@ -153,6 +153,7 @@ const COPY = {
       },
       {
         title: "Marine Engineering",
+        abbr: "ME",
         href: "/en/studies/undergraduate-studies/marine-engineering",
         photo: "[PHOTO: ENGINE ROOM]",
         description: "For future engineer officers and chief engineers – marine propulsion, energy systems and maintenance.",
@@ -160,6 +161,7 @@ const COPY = {
       },
       {
         title: "Marine Electrical Engineering and Information Technologies",
+        abbr: "MEEIT",
         short: "Electrical Engineering & IT",
         href: "/en/studies/undergraduate-studies/marine-electrical-engineering-and-information-technologies",
         photo: "[PHOTO: LABORATORY]",
@@ -168,22 +170,20 @@ const COPY = {
       },
       {
         title: "Maritime Management",
+        abbr: "MM",
         href: "/en/studies/undergraduate-studies/maritime-management",
         photo: "[PHOTO: PORT]",
         description: "Managing ports, shipping companies and logistics – business skills for the maritime economy.",
         src: "/images/studies-banners/luka split PFST.webp",
       },
     ],
-    otherEyebrow: "Announcements",
     otherTitle: "More news",
     otherLead: "[ANNOUNCEMENTS INTRODUCTION — TO BE PROVIDED]",
     newsFilters: "Filter news",
     all: "All",
-    featured: "Featured",
     emptyNews: "There are no news items at this time.",
     showMore: "Show more news",
     fewer: "Show fewer",
-    ctaLabel: "Admissions",
     ctaTitle: "[ADMISSIONS HEADLINE — TO BE PROVIDED]",
     ctaLead: "[ADMISSIONS DESCRIPTION — TO BE PROVIDED]",
     allAdmissions: "Admissions information",
@@ -192,7 +192,6 @@ const COPY = {
     trainingPhoto: "[PHOTO: TRAINING CENTRE]",
     trainingPhotoSrc: "/images/trening centar cta PFST.webp",
     ctaSectionLabel: "Admissions and Training Centre",
-    eyebrow: "University of Split",
     categoryFallback: "News",
     timetableDays: ["MON", "TUE", "WED", "THU", "FRI"],
   },
@@ -202,7 +201,7 @@ export default async function HomePage({ language }) {
   const copy = COPY[language] ?? COPY.hr;
   const languageCode = toLanguageCodeEnum(language);
   const featuredSlugPromise = getFeaturedCategorySlug(language);
-  const recentPromise = wpFetch(NEWS_POSTS, { first: 24, after: null, where: { language: languageCode } }, { tags: ["wp"] });
+  const recentPromise = wpFetch(NEWS_POSTS, { first: RECENT_COUNT, after: null, where: { language: languageCode } }, { tags: ["wp"] });
   const [featuredSlug, recentData, quickStats] = await Promise.all([featuredSlugPromise, recentPromise, getQuickStats(language)]);
   // Timetable wall in the "Raspored nastave" tile — hr only (Croatian
   // subject names); the English tile keeps the drawn timetable.
@@ -221,7 +220,12 @@ export default async function HomePage({ language }) {
   const recentPosts = recentData?.posts?.nodes ?? EMPTY_POSTS.nodes;
   const featuredNodes = featuredData?.posts?.nodes ?? [];
   const featuredPosts = featuredNodes.filter((post) => post.featuredImage?.node?.sourceUrl).slice(0, 6);
-  const rowPosts = [...new Map([...recentPosts, ...featuredNodes.slice(0, 7)].map((post) => [post.id, post])).values()].sort((a, b) => new Date(b.date) - new Date(a.date));
+  // No duplicates: every "istaknuto" post belongs to the slider, not here.
+  const rowPosts = featuredSlug
+    ? recentPosts.filter((post) => !(post.categories?.nodes ?? []).some((category) => category.slug === featuredSlug))
+    : recentPosts;
+  // Photos on the one "Sve novosti" button (under the other-news list).
+  const archiveThumbs = featuredPosts.slice(0, 3).map((post) => ({ src: post.featuredImage.node.sourceUrl, alt: "" }));
 
   return (
     <SiteChrome language={language}>
@@ -229,7 +233,7 @@ export default async function HomePage({ language }) {
 
       <QuickLinks language={language} copy={copy} marquee={marquee} stats={quickStats} />
       <FeaturedNews copy={copy} language={language} posts={featuredPosts} featuredSlug={featuredSlug} />
-      <HomeNews copy={copy} language={language} posts={rowPosts} featuredSlug={featuredSlug} />
+      <HomeNews copy={copy} language={language} posts={rowPosts} featuredSlug={featuredSlug} archiveThumbs={archiveThumbs} />
       <StudyProgrammes copy={copy} language={language} />
       <Statement copy={copy} language={language} />
       <CallsToAction copy={copy} language={language} />

@@ -58,6 +58,7 @@
 
 .groupTitle {
   margin-bottom: var(--space-6);
+  color: var(--color-heading);
   font-size: var(--fs-title-l);
   line-height: 1;
 }

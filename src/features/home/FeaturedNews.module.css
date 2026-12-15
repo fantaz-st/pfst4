@@ -13,9 +13,10 @@
 
 .sectionTitle {
   max-width: 15ch;
+  color: var(--color-heading);
   font-size: var(--fs-h2);
   font-weight: 600;
-  line-height: 0.95;
+  line-height: var(--lh-h2);
   letter-spacing: var(--ls-display);
 }
 
@@ -48,7 +49,7 @@
   gap: var(--space-6);
 }
 
-/* ---- Cards: portrait photo (4:5), category + date, title, author ----
+/* ---- Cards: portrait photo (4:5), category + date, title ----
    Every card is the same width; the archive card is as tall as the photos. */
 .newsCard,
 .archiveCard {
@@ -87,7 +88,7 @@
   font-weight: 500;
 }
 
-/* Two lines, and always the room of two, so the author rows line up. */
+/* Two lines, and always the room of two, so the cards end level. */
 .newsTitle {
   display: -webkit-box;
   min-height: calc(2 * 1.3em);
@@ -96,35 +97,10 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
   font-size: var(--fs-title-m);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.025em;
-  transition: transform 0.6s var(--ease-out);
-}
-
-.newsAuthor {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-1);
-  color: var(--color-text-muted);
-  font-size: var(--fs-small);
-  font-weight: 500;
-}
-
-/* Initials avatar, 32px circle. */
-.avatar {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--r-pill);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: var(--fs-micro);
   font-weight: 600;
-  letter-spacing: 0.04em;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  transition: transform 0.6s var(--ease-out);
 }
 
 .archiveCard {
@@ -135,14 +111,6 @@
   border-radius: var(--r-card);
   background: var(--color-primary);
   color: var(--color-surface);
-}
-
-.archiveLabel {
-  color: var(--color-text-on-dark);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .archiveTitle {

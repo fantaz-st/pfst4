@@ -132,7 +132,7 @@
 /* End of the page: solid plava, ring complete. */
 .button[data-end] {
   background: var(--color-accent);
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 .button[data-end] .ring {

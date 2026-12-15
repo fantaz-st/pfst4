@@ -127,7 +127,6 @@ const POST_FIELDS = /* GraphQL */ `
     title
     uri
     date
-
     dateGmt
     modified
     excerpt
@@ -291,18 +290,12 @@ export const NEWS_POSTS = /* GraphQL */ `
         title
         uri
         date
-
         dateGmt
         excerpt
         featuredImage {
           node {
             sourceUrl
             altText
-          }
-        }
-        author {
-          node {
-            name
           }
         }
         categories(first: 10) {
@@ -350,7 +343,6 @@ export const SITE_SEARCH = /* GraphQL */ `
         uri
         excerpt
         date
-
         dateGmt
         featuredImage {
           node {
@@ -404,7 +396,6 @@ export const SEARCH_PREVIEW = /* GraphQL */ `
         title
         uri
         date
-
         dateGmt
       }
     }
@@ -430,7 +421,6 @@ export const RELATED_POSTS = /* GraphQL */ `
       title
       uri
       date
-
       dateGmt
       featuredImage {
         node {

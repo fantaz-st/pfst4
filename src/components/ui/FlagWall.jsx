@@ -13,13 +13,14 @@ import styles from "./FlagWall.module.css";
  * Reduced motion: the wall stands still. Decorative, so aria-hidden.
  *
  * size="hero": fixed 260px tiles (180px on phones) for full-width boxes.
- * size="card": tiles scale with the box (about three across), for cards.
+ * size="card": tiles scale with the box (about 3.5 across), for cards.
  *
  * @param {{ seed?: string | number, size?: "hero" | "card", className?: string }} props
  */
 
-// Enough tiles to cover the box once the grid is tilted.
-const GRID = { hero: [10, 7], card: [6, 5] };
+// Enough tiles to cover the box once the grid is tilted (card: up to a
+// 4:5 portrait box at 28cqw tiles).
+const GRID = { hero: [10, 7], card: [7, 7] };
 const WAVE_STEP = 0.55; // s between neighbouring diagonals
 const JITTER = 1.2; // s of random offset per tile
 

@@ -1,16 +1,13 @@
 import { NEWS_ARCHIVE_URI, isRecentPost } from "@/lib/posts";
+import { ButtonThumbs } from "@/components/ui/ButtonAccessories";
 import HomeNewsRows from "./HomeNewsRows";
 import styles from "./HomeNews.module.css";
 
-export default function HomeNews({ copy, language, posts, featuredSlug }) {
+export default function HomeNews({ copy, language, posts, featuredSlug, archiveThumbs = [] }) {
   return (
     <section className={styles.other} aria-labelledby="home-other-title">
       <div className={`${styles.wrap} ${styles.otherGrid}`}>
         <div className={styles.otherAside}>
-          {/* <span className={styles.eyebrow}>
-            <span />
-            {copy.otherEyebrow}
-          </span> */}
           <h2 id="home-other-title" className={styles.otherTitle}>
             {copy.otherTitle}
           </h2>
@@ -22,7 +19,6 @@ export default function HomeNews({ copy, language, posts, featuredSlug }) {
           language={language}
           labels={{
             all: copy.all,
-            featured: copy.featured,
             filterLabel: copy.newsFilters,
             empty: copy.emptyNews,
             showMore: copy.showMore,
@@ -32,6 +28,8 @@ export default function HomeNews({ copy, language, posts, featuredSlug }) {
             allNews: copy.allNews,
             archiveHref: NEWS_ARCHIVE_URI[language],
           }}
+          // Rendered here (Server Component) and handed to the client list.
+          archiveAccessory={archiveThumbs.length >= 2 ? <ButtonThumbs images={archiveThumbs} /> : null}
         />
       </div>
     </section>

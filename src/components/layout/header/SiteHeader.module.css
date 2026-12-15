@@ -62,7 +62,7 @@
 /* Current section / open panel: white pill. */
 .navItem.on {
   background: var(--color-surface);
-  color: var(--color-text);
+  color: var(--color-primary);
   --focus-ring: var(--color-primary);
 }
 
@@ -139,7 +139,7 @@
    card row): the bar sits on the page background, so it turns modra. ---- */
 :global(html:has([data-hero-tone="light"])) .frame {
   --focus-ring: var(--color-primary);
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 :global(html:has([data-hero-tone="light"])) .gnav {
@@ -147,7 +147,7 @@
 }
 
 :global(html:has([data-hero-tone="light"])) .navItem {
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 :global(html:has([data-hero-tone="light"])) .navItem:hover {
@@ -166,5 +166,5 @@
 
 :global(html:has([data-hero-tone="light"])) .menuButton {
   background: color-mix(in srgb, var(--pfst-modra) 8%, transparent);
-  color: var(--color-text);
+  color: var(--color-primary);
 }

@@ -24,16 +24,6 @@
   height: 1000px;
 }
 
-.label {
-  position: relative;
-  z-index: 1;
-  color: var(--color-text-on-dark);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .body {
   position: relative;
   z-index: 1;
@@ -42,7 +32,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-6);
-  margin-top: 28px;
 }
 
 .title {

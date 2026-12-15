@@ -16,7 +16,9 @@ const COPY = {
  * list): one programme open — wide photo, glass card with title, description
  * and link — the others collapsed into narrow strips with their name.
  * Desktop: strips side by side, a collapsed one opens on hover or click;
- * phones: strips stacked, tap to open.
+ * phones: strips stacked, tap to open. At 720px and below a collapsed strip
+ * shows the programme's abbreviation (abbr); the trigger's aria-label keeps
+ * the full name, and the open card always shows it.
  */
 export default function StudiesAccordion({ programs, language = "hr" }) {
   const [active, setActive] = useState(0);
@@ -48,7 +50,8 @@ export default function StudiesAccordion({ programs, language = "hr" }) {
               onClick={() => setActive(index)}
             >
               <span className={styles.label} aria-hidden="true">
-                {label}
+                <span className={program.abbr ? styles.labelFull : undefined}>{label}</span>
+                {program.abbr && <span className={styles.labelAbbr}>{program.abbr}</span>}
               </span>
             </button>
 

@@ -204,9 +204,9 @@
 
 .title {
   font-size: var(--fs-title-s);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.005em;
   transition: transform 0.5s var(--ease-out);
 }
 
@@ -218,26 +218,13 @@
   white-space: nowrap;
 }
 
-/* Small caps label with a plava dot (plava text on white fails contrast). */
+/* Plain sentence-case category, as WordPress names it. */
 .category {
-  display: inline-flex;
   grid-area: category;
-  align-items: center;
-  gap: 8px;
-  color: var(--color-primary);
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  font-weight: 500;
   white-space: nowrap;
-}
-
-.category::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: var(--r-pill);
-  background: var(--color-accent);
 }
 
 .row:is(:hover, :focus-visible)::before {

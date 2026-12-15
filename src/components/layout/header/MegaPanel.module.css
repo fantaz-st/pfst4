@@ -10,7 +10,7 @@
   overflow: hidden;
   border-radius: var(--r-card);
   background: var(--color-surface);
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 .floating {
@@ -161,7 +161,7 @@
 }
 
 .link:is(:hover, :focus-visible) {
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 .link:is(:hover, :focus-visible)::before {

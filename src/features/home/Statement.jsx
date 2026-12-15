@@ -49,9 +49,6 @@ export default function Statement({ copy, language }) {
           <Button href={about} arrow>
             {copy.about}
           </Button>
-          <Button href="#studiji" variant="secondary">
-            {copy.studyTitle}
-          </Button>
         </div>
       </div>
     </section>

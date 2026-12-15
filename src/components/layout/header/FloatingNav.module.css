@@ -80,7 +80,7 @@
 .link.on {
   --focus-ring: var(--color-primary);
   background: var(--color-surface);
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 .enroll {
@@ -174,7 +174,7 @@
     place-items: center;
     border: 0;
     border-radius: var(--r-pill);
-    color: var(--color-text);
+    color: var(--color-primary);
     cursor: pointer;
   }
 

@@ -35,7 +35,7 @@ function dateTile(iso, language) {
  * PageMotion (data-news-lead, data-news-rows); a filter change replays a
  * short CSS entrance instead.
  */
-export default function HomeNewsRows({ posts, featuredSlug, language, labels }) {
+export default function HomeNewsRows({ posts, featuredSlug, language, labels, archiveAccessory = null }) {
   const [filter, setFilter] = useState("all");
   const [expanded, setExpanded] = useState(false);
   const [changed, setChanged] = useState(false);
@@ -55,11 +55,10 @@ export default function HomeNewsRows({ posts, featuredSlug, language, labels }) 
       .slice(0, 3);
   }, [posts, featuredSlug]);
 
+  // Featured posts never reach this list (HomePage drops them), so there is
+  // no "Istaknuto" tab.
   const filtered = posts.filter((post) => {
     if (filter === "all") return true;
-    if (filter === "featured") {
-      return (post.categories?.nodes ?? []).some((category) => category.slug === featuredSlug);
-    }
     return getPostCategories(post, featuredSlug).some((category) => category.slug === filter);
   });
   const visible = expanded ? filtered : filtered.slice(0, INITIAL_COUNT);
@@ -68,7 +67,6 @@ export default function HomeNewsRows({ posts, featuredSlug, language, labels }) 
   const tabs = [
     { value: "all", label: labels.all },
     ...categories.map(({ slug, name }) => ({ value: slug, label: name })),
-    { value: "featured", label: labels.featured },
   ];
   const categoryOf = (post) => getPostCategories(post, featuredSlug)[0]?.name ?? labels.categoryFallback;
   const hoveredPost = rows.find((post) => post.id === hovered);
@@ -157,14 +155,15 @@ export default function HomeNewsRows({ posts, featuredSlug, language, labels }) 
             <span className={styles.leadTitle}>{lead.title}</span>
             {excerptText(lead.excerpt) && <span className={styles.leadExcerpt}>{excerptText(lead.excerpt)}</span>}
           </span>
-          {/* No featured image: the light flag field (on the modra card). */}
+          {/* No featured image: the turning flag wall, card-sized tiles. */}
           <span className={styles.leadMedia} data-news-lead-media>
             <Photo
               src={lead.featuredImage?.node?.sourceUrl}
               alt={lead.featuredImage?.node?.altText ?? ""}
               sizes="(max-width: 720px) 100vw, 340px"
-              tone="light"
-              fallback="flags"
+              fallback="wall"
+              wallSize="card"
+              seed={lead.id ?? lead.uri}
               zoom
             />
           </span>
@@ -225,7 +224,8 @@ export default function HomeNewsRows({ posts, featuredSlug, language, labels }) 
             {expanded ? labels.fewer : labels.showMore}
           </Button>
         )}
-        <Button href={labels.archiveHref} arrow>
+        {/* The page's one "Sve novosti" button. */}
+        <Button href={labels.archiveHref} arrow={!archiveAccessory} accessory={archiveAccessory}>
           {labels.allNews}
         </Button>
       </div>

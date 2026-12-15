@@ -17,6 +17,7 @@
 
 .statementText {
   max-width: 1180px;
+  color: var(--color-heading);
   font-size: var(--fs-statement);
   font-weight: 600;
   line-height: 1.25;

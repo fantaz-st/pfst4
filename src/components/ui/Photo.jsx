@@ -32,12 +32,13 @@ const RADII = new Set(["panel", "card", "feature", "block"]);
  *   hideTagOnMobile?: boolean,
  *   fallback?: "flags" | "wall",  // no src: animated flags instead of the TODO placeholder
  *   seed?: string | number,  // fallback="wall": which arrangement
+ *   wallSize?: "hero" | "card",  // fallback="wall": tile size; default card with a ratio, hero without
  *   zoom?: boolean,      // scale 1.06 when an ancestor link is hovered
  *   priority?: boolean,
  *   className?: string,
  * }} props
  */
-export default function Photo({ src, alt = "", sizes, ratio, radius, tone = "dark", tag, tagPosition, hideTagOnMobile = false, fallback, seed, zoom = false, priority = false, className }) {
+export default function Photo({ src, alt = "", sizes, ratio, radius, tone = "dark", tag, tagPosition, hideTagOnMobile = false, fallback, seed, wallSize, zoom = false, priority = false, className }) {
   const flags = !src && fallback === "flags";
   const wall = !src && fallback === "wall";
   const classes = [
@@ -56,7 +57,7 @@ export default function Photo({ src, alt = "", sizes, ratio, radius, tone = "dar
       {src ? (
         <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={styles.media} />
       ) : wall ? (
-        <FlagWall seed={seed} size={ratio ? "card" : "hero"} className={styles.media} />
+        <FlagWall seed={seed} size={wallSize ?? (ratio ? "card" : "hero")} className={styles.media} />
       ) : flags ? (
         <FlagPlaceholder tone={tone} className={styles.media} />
       ) : (

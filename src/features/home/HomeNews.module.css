@@ -4,28 +4,6 @@
   padding-inline: var(--gutter);
 }
 
-.eyebrow {
-  display: inline-flex;
-  min-height: 32px;
-  align-items: center;
-  gap: 10px;
-  padding-inline: 14px;
-  border-radius: var(--r-pill);
-  background: var(--color-surface);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.eyebrow > span {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  border-radius: var(--r-pill);
-  background: var(--color-accent);
-}
-
 .sectionLead {
   max-width: 40ch;
   color: var(--color-text-muted);
@@ -55,9 +33,10 @@
 
 .otherTitle {
   max-width: 10ch;
+  color: var(--color-heading);
   font-size: var(--fs-h2);
   font-weight: 600;
-  line-height: 0.95;
+  line-height: var(--lh-h2);
   letter-spacing: var(--ls-display);
 }
 

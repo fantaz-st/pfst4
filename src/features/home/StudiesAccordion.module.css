@@ -82,6 +82,11 @@
   opacity: 0;
 }
 
+/* Abbreviation (PN, BS, …): phones only, see the 720px query. */
+.labelAbbr {
+  display: none;
+}
+
 .trigger:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: -6px;
@@ -198,6 +203,16 @@
 
   .cardDescription {
     font-size: var(--fs-small);
+  }
+}
+
+@media (max-width: 720px) {
+  .labelFull {
+    display: none;
+  }
+
+  .labelAbbr {
+    display: inline;
   }
 }
 

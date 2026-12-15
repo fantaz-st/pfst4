@@ -121,6 +121,7 @@
   .screen .content {
     position: absolute;
     inset: 0;
+    padding-bottom: var(--gutter); /* same as the side padding */
   }
 }
 

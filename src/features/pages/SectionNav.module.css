@@ -26,7 +26,7 @@
 }
 
 .rootLink:hover {
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 .count {
@@ -132,7 +132,7 @@
 
 .l2:hover {
   background: var(--color-bg);
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 /* Level 3 — 36px */
@@ -146,13 +146,13 @@
 
 .l3:hover {
   background: var(--color-bg);
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 /* Current page: plava tint + plava dot. */
 .current {
   background: var(--tint-plava-3);
-  color: var(--color-text);
+  color: var(--color-primary);
   font-weight: 600;
 }
 

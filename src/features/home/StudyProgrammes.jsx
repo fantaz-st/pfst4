@@ -8,10 +8,6 @@ export default function StudyProgrammes({ copy, language }) {
         <div className={styles.wrap}>
           <div className={`${styles.sectionHead} ${styles.studiesHead}`}>
             <div className={styles.sectionHeadLeft}>
-              {/* <span className={`${styles.eyebrow} ${styles.eyebrowDark}`}>
-                <span />
-                {copy.studyEyebrow}
-              </span> */}
               <h2 id="home-studies-title" className={styles.sectionTitle}>
                 {copy.studyTitle}
               </h2>

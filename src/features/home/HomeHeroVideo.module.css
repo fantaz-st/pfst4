@@ -46,10 +46,11 @@
   line-height: 1.35;
 }
 
-/* Title bottom left, lead and buttons bottom right. */
+/* Title bottom left, lead and buttons bottom right, on one bottom edge:
+   the Hero content's bottom padding, the same as its side padding. The
+   buttons sit left in the 380px column, so the video's pause button in the
+   corner stays clear of them. */
 .bottom {
-  /* keeps the content clear of the video's pause button in the corner */
-  margin-bottom: var(--space-6);
   display: grid;
   grid-template-columns: minmax(0, 1fr) 380px;
   gap: var(--space-12);
@@ -68,7 +69,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
-  padding-bottom: 10px;
 }
 
 .lead {
@@ -91,7 +91,6 @@
 
   .side {
     max-width: 480px;
-    padding-bottom: 0;
   }
 }
 

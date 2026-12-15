@@ -12,10 +12,10 @@
   background: var(--pfst-modra);
 }
 
-/* Cards: tiles relative to the box (cqw = 1% of its width), ~3 across. */
+/* Cards: tiles relative to the box (cqw = 1% of its width), ~3.5 across. */
 .sizeCard {
   container-type: size;
-  --flag-size: 36cqw;
+  --flag-size: 28cqw;
 }
 
 .grid {

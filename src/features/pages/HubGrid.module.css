@@ -8,6 +8,7 @@
 }
 
 .title {
+  color: var(--color-heading);
   font-size: var(--fs-title-l);
   line-height: 1;
 }

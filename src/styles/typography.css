@@ -23,7 +23,7 @@ h1 {
 
 h2 {
   font-size: var(--fs-h2);
-  line-height: 0.95;
+  line-height: var(--lh-h2);
 }
 
 h3 {
@@ -59,6 +59,11 @@ h6 {
   line-height: 1.5;
   color: var(--color-text);
   overflow-wrap: break-word;
+}
+
+/* Headings are modra (--color-heading); the reading text is ink. */
+.prose :is(h2, h3, h4, h5, h6) {
+  color: var(--color-heading);
 }
 
 .prose > * + * {
@@ -99,11 +104,11 @@ h6 {
   margin-top: var(--space-3);
 }
 
-/* ---- Links: modra text, 1px plava underline ----
+/* ---- Links: modra (--color-primary), 1px plava underline ----
    Only plain links (what WordPress emits); component links inside content
    (file panels, cards) carry a class and style themselves. */
 .prose a:not([class]) {
-  color: var(--color-text);
+  color: var(--color-primary);
   text-decoration: underline;
   text-decoration-color: var(--color-accent);
   text-decoration-thickness: 1px;
@@ -112,7 +117,7 @@ h6 {
 }
 
 .prose a:not([class]):hover {
-  text-decoration-color: var(--color-text);
+  text-decoration-color: var(--color-primary);
 }
 
 /* ---- Lists ---- */

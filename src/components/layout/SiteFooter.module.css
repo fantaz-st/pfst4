@@ -45,14 +45,13 @@
   color: var(--color-text-on-dark);
 }
 
-/* Micro label (STYLEGUIDE §3). */
+/* Column label: sentence case, semibold, no tracking. */
 .label {
   margin-bottom: var(--space-3);
-  font-size: var(--fs-micro);
-  font-weight: 500;
+  font-size: var(--fs-meta);
+  font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: normal;
   color: var(--color-label-on-dark);
 }
 

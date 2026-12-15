@@ -3,19 +3,15 @@ import { NEWS_ARCHIVE_URI, getPostCategories } from "@/lib/posts";
 import PostDate from "@/components/ui/PostDate";
 import Photo from "@/components/ui/Photo";
 import ArrowCircle from "@/components/ui/ArrowCircle";
-import Button from "@/components/ui/Button";
-import { ButtonThumbs } from "@/components/ui/ButtonAccessories";
 import styles from "./FeaturedNews.module.css";
 import NewsSlider, { NewsSliderControls, NewsSliderViewport } from "./NewsSlider";
 
 export default function FeaturedNews({ copy, language, posts, featuredSlug }) {
+  // The card at the end of the slider opens the featured archive (the
+  // "Istaknuto" filter on /novosti). The one "Sve novosti" button sits
+  // under the other-news list (HomeNewsRows).
   const archive = NEWS_ARCHIVE_URI[language];
-  // Photos of the first three posts on "Sve novosti" (decorative).
-  const thumbs = posts
-    .map((post) => post.featuredImage?.node)
-    .filter((image) => image?.sourceUrl)
-    .slice(0, 3)
-    .map((image) => ({ src: image.sourceUrl, alt: "" }));
+  const featuredArchive = featuredSlug ? `${archive}?kategorija=${encodeURIComponent(featuredSlug)}` : archive;
 
   const head = (controls) => (
     <div className={`${styles.wrap} ${styles.highlightsHead}`}>
@@ -24,12 +20,7 @@ export default function FeaturedNews({ copy, language, posts, featuredSlug }) {
           {copy.highlightsTitle}
         </h2>
       </div>
-      <div className={styles.highlightsActions}>
-        {controls}
-        <Button href={archive} size="l" arrow={thumbs.length < 2} accessory={thumbs.length >= 2 && <ButtonThumbs images={thumbs} />}>
-          {copy.allNews}
-        </Button>
-      </div>
+      {controls && <div className={styles.highlightsActions}>{controls}</div>}
     </div>
   );
 
@@ -45,8 +36,7 @@ export default function FeaturedNews({ copy, language, posts, featuredSlug }) {
               {posts.map((post) => (
                 <FeaturedCard key={post.id} post={post} language={language} featuredSlug={featuredSlug} fallbackLabel={copy.categoryFallback} />
               ))}
-              <Link href={archive} className={styles.archiveCard}>
-                <span className={styles.archiveLabel}>{copy.allNews}</span>
+              <Link href={featuredArchive} className={styles.archiveCard}>
                 <span className={styles.archiveTitle}>{copy.highlightsTitle}</span>
                 <ArrowCircle tone="white" size="l" />
               </Link>
@@ -63,23 +53,12 @@ export default function FeaturedNews({ copy, language, posts, featuredSlug }) {
   );
 }
 
-// "Ime Prezime" → "IP"; one word → its first letter.
-function initialsOf(name) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word[0].toUpperCase())
-    .join("");
-}
-
 function FeaturedCard({ post, language, featuredSlug, fallbackLabel }) {
   const category = getPostCategories(post, featuredSlug)[0];
   const image = post.featuredImage?.node;
-  const author = post.author?.node?.name?.trim();
 
   // Portrait photo (5 tall : 4 wide, set on the wrapper — Photo fills it);
-  // category left and date right; the title; the author.
+  // category left and date right; the title.
   // Every card is the same width.
   return (
     <Link href={post.uri} className={styles.newsCard}>
@@ -89,6 +68,7 @@ function FeaturedCard({ post, language, featuredSlug, fallbackLabel }) {
           alt={image?.altText ?? ""}
           sizes="(max-width: 720px) 300px, 420px"
           fallback="wall"
+          wallSize="card"
           seed={post.id ?? post.uri}
           zoom
         />
@@ -98,15 +78,6 @@ function FeaturedCard({ post, language, featuredSlug, fallbackLabel }) {
         <PostDate date={post.date} dateGmt={post.dateGmt} language={language} className="num" />
       </span>
       <span className={styles.newsTitle}>{post.title}</span>
-      {author && (
-        <span className={styles.newsAuthor}>
-          {/* Initials, not the Gravatar: no third-party request before consent. */}
-          <span className={styles.avatar} aria-hidden="true">
-            {initialsOf(author)}
-          </span>
-          {author}
-        </span>
-      )}
     </Link>
   );
 }

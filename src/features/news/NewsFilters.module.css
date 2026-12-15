@@ -371,7 +371,7 @@
     place-items: center;
     border-radius: var(--r-pill);
     background: var(--color-accent);
-    color: var(--color-text);
+    color: var(--color-primary);
     font-size: var(--fs-meta);
     font-weight: 600;
     font-variant-numeric: tabular-nums;

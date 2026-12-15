@@ -160,7 +160,7 @@
   --btn-ring: var(--btn-fill);
   /* Text on plava is always modra (STYLEGUIDE §2). */
   --btn-circle-bg: var(--color-accent);
-  --btn-circle-fg: var(--color-text);
+  --btn-circle-fg: var(--color-primary);
   --btn-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--pfst-bijela) 16%, transparent),
     0 12px 24px -10px color-mix(in srgb, var(--color-primary) 55%, transparent);
@@ -171,7 +171,7 @@
   --btn-bg-hover: transparent;
   --btn-line: var(--color-line-strong);
   --btn-line-hover: var(--color-primary);
-  --btn-fg: var(--color-text);
+  --btn-fg: var(--color-primary);
   --btn-ring: var(--color-bg);
   --btn-circle-bg: var(--color-primary);
   --btn-circle-fg: var(--color-surface);
@@ -181,7 +181,7 @@
 .soft {
   --btn-bg: var(--tint-modra-2);
   --btn-bg-hover: var(--tint-modra-1);
-  --btn-fg: var(--color-text);
+  --btn-fg: var(--color-primary);
   --btn-ring: var(--btn-fill);
   --btn-circle-bg: var(--color-primary);
   --btn-circle-fg: var(--color-surface);
@@ -191,7 +191,7 @@
 .white {
   --btn-bg: var(--color-surface);
   --btn-bg-hover: var(--tint-plava-3);
-  --btn-fg: var(--color-text);
+  --btn-fg: var(--color-primary);
   --btn-ring: var(--btn-fill);
   --btn-circle-bg: var(--color-primary);
   --btn-circle-fg: var(--color-surface);
@@ -206,7 +206,7 @@
   --btn-fg: var(--color-surface);
   --btn-ring: var(--color-surface);
   --btn-circle-bg: var(--color-surface);
-  --btn-circle-fg: var(--color-text);
+  --btn-circle-fg: var(--color-primary);
   --focus-ring: var(--color-surface);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -217,7 +217,7 @@
 .text {
   --btn-bg: transparent;
   --btn-bg-hover: transparent;
-  --btn-fg: var(--color-text);
+  --btn-fg: var(--color-primary);
   height: auto;
   min-height: 44px;
   padding: 0;
