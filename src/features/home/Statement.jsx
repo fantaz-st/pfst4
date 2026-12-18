@@ -30,7 +30,10 @@ function StatementText({ parts }) {
       <span key={index}>
         {head}
         <span className={styles.pillWord}>
-          {lastWord} <StatementPill pill={next} />
+          {lastWord}
+          {/* The space goes with the pill, so a hidden pill leaves no gap before a comma. */}
+          <span className={next.hideOnMobile ? styles.pillHideSm : undefined}> </span>
+          <StatementPill pill={next} />
         </span>
       </span>
     );

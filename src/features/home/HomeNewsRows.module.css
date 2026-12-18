@@ -1,3 +1,21 @@
+/* ---- Grid: sticky aside (heading, lead, filters) + the list ---- */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.aside {
+  position: sticky;
+  top: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
 .content {
   min-width: 0;
 }
@@ -8,7 +26,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-bottom: var(--space-4);
+  margin-top: var(--space-2);
 }
 
 .tab {
@@ -194,6 +212,16 @@
   letter-spacing: 0.1em;
 }
 
+/* Past years only: quieter than the month, tabular so 2024/2025 align. */
+.tileYear {
+  margin-top: 1px;
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
 .main {
   display: flex;
   grid-area: main;
@@ -241,55 +269,9 @@
   transform: translateX(8px);
 }
 
-/* ---- Cursor-following photo (hover devices) ---- */
-
-.floater {
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  left: 0;
-  width: 240px;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  border-radius: var(--r-field);
-  background: var(--color-deep);
-  opacity: 0;
-  transform: scale(0.7) rotate(-4deg);
-  transition:
-    opacity 0.3s ease,
-    transform 0.5s var(--ease-out);
-  pointer-events: none;
-}
-
-.floaterOn {
-  opacity: 1;
-  transform: scale(1) rotate(-4deg);
-}
-
-.floatImage {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-.floatImage img {
-  object-fit: cover;
-}
-
-.floatImageOn {
-  opacity: 1;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .panel:has(.row:hover) .row:not(:hover) {
     opacity: 0.35;
-  }
-}
-
-@media not all and (hover: hover) {
-  .floater {
-    display: none;
   }
 }
 
@@ -331,6 +313,15 @@
 /* ---- Tablet ---- */
 
 @media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .aside {
+    position: static;
+  }
+
   .lead {
     grid-template-columns: minmax(0, 1fr) minmax(200px, 280px);
   }
@@ -341,6 +332,7 @@
 @media (max-width: 720px) {
   /* One scrolling row of filters, bleeding to the screen edges. */
   .tabs {
+    align-self: stretch;
     flex-wrap: nowrap;
     margin-inline: -20px;
     padding-inline: 20px;
@@ -369,8 +361,11 @@
     padding: var(--space-4) var(--space-2) var(--space-2);
   }
 
+  /* Title M role: its own leading — 1.05 is too tight once it wraps. */
   .leadTitle {
     font-size: var(--fs-title-m);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
   }
 
   .leadExcerpt {
@@ -428,8 +423,7 @@
   .row,
   .row::before,
   .tile,
-  .title,
-  .floater {
+  .title {
     transition: none;
   }
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Hero from "@/components/layout/Hero";
 import Button from "@/components/ui/Button";
+import { ADMISSIONS_URI } from "@/lib/i18n/siteLinks";
 import Photo from "@/components/ui/Photo";
 import PostDate from "@/components/ui/PostDate";
 import styles from "./HomeHeroVideo.module.css";
@@ -23,12 +24,17 @@ import styles from "./HomeHeroVideo.module.css";
 // IAMU AGA 26 aftermovie cut (16 s, no sound). Desktop 1920×1080;
 // phones get a 720×1280 portrait crop, which is what they would show of
 // the wide video anyway, at a third of the size.
+// Graded for the white title and lead: the highlights are compressed
+// (ffmpeg curves=master='0/0 0.35/0.31 1/0.58', two-pass at the original
+// bitrates), so with --scrim-hero on top the text stays ≥4.5:1 on every
+// frame. A replacement video needs the same grade, or the text fails
+// contrast on bright frames (pale concrete, sky).
 const HERO_VIDEO = {
-  mp4: "/video/pfst-hero.mp4", // H.264, works everywhere (3.6 MB)
-  webm: "/video/pfst-hero.webm", // VP9, tried first (3.3 MB)
+  mp4: "/video/pfst-hero.mp4", // H.264, works everywhere (3.5 MB)
+  webm: "/video/pfst-hero.webm", // VP9, tried first (3.2 MB)
   mobileMp4: "/video/pfst-hero-mobile.mp4", // 1.7 MB
-  mobileWebm: "/video/pfst-hero-mobile.webm", // 1.3 MB
-  poster: "/video/pfst-hero-poster.webp", // first frame (campus aerial), 160 KB
+  mobileWebm: "/video/pfst-hero-mobile.webm", // 1.2 MB
+  poster: "/video/pfst-hero-poster.webp", // first frame (campus aerial), 137 KB
 };
 
 export default function HomeHeroVideo({ copy, language, latest }) {
@@ -68,8 +74,8 @@ export default function HomeHeroVideo({ copy, language, latest }) {
             <Button href="#studiji" variant="white" size="l" arrow>
               {copy.exploreStudies}
             </Button>
-            <Button href={language === "en" ? "/en/studies" : "/nastava/upisi"} variant="glass" size="l">
-              {copy.admissions}
+            <Button href={ADMISSIONS_URI[language] ?? ADMISSIONS_URI.hr} variant="glass" size="l">
+              {copy.allAdmissions}
             </Button>
           </div>
         </div>

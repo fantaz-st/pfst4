@@ -12,7 +12,7 @@
   position: relative;
   display: flex;
   min-width: 0;
-  height: 600px;
+  min-height: 600px;
   overflow: hidden;
   border-radius: var(--r-block);
 }
@@ -67,6 +67,11 @@
   .ctaGrid {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .trainingCard {
+    min-height: 0;
+    aspect-ratio: 2 / 1;
+  }
 }
 
 @media (max-width: 720px) {
@@ -75,7 +80,8 @@
   }
 
   .trainingCard {
-    height: 540px;
+    min-height: 540px;
+    aspect-ratio: auto;
   }
 
   .trainingPanel {

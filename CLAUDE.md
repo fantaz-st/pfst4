@@ -263,8 +263,12 @@ Real categories and counts: Natječaji 165, Najave 144, Službeno 143,
 Erasmus+ 71, Referada 48, Nastava 42, Projekti 30, Savjetovanja 16,
 Stipendije 11, Bez kategorije 11.
 
-Categories are **not colour-coded**: every category label is the design's
-one neutral Chip (`--color-bg` background, or white on `--color-bg`).
+Categories are **not colour-coded**. Where a category stands alone as a
+label it is the design's one neutral Chip (`--color-bg` background, or
+white on `--color-bg`); inside the homepage news cards and news rows it is
+plain muted sentence-case text, as WordPress names it (a deliberate change
+from the reference — don't put Chips back there, and the rows have no
+arrow circle).
 "Bez kategorije" has 11 posts — reassign them in WordPress; until then the
 UI shows a fallback label.
 
@@ -282,7 +286,9 @@ Two content streams, rendered with the design's components:
   + chip, Title M) / the homepage horizontal track.
 - **Obavijesti** — several per day, mostly no image → news rows (date ·
   title · chip · arrow circle) inside a white r28 panel. No image
-  placeholders.
+  placeholders — except the homepage "Ostale novosti" lead card (the
+  large navy one): it shows the featured image, or the flag wall without
+  one (owner's decision; a pinned-post type may feed it later).
 
 WPGraphQL paginates with cursors, not page numbers. Use "load more" or
 cursor pagination, not `?page=2`.

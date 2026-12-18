@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local Claude tooling and reports
+.claude/skills/
+.claude/agents/
+.claude/settings.local.json
+.impeccable/

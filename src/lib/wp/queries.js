@@ -473,3 +473,14 @@ export const ALL_CONTENT_URIS = /* GraphQL */ `
     }
   }
 `;
+
+// Last-modified date of one page (homepage quick links: "Izmijenjeno: …").
+export const PAGE_MODIFIED = /* GraphQL */ `
+  query PageModified($uri: String!) {
+    nodeByUri(uri: $uri) {
+      ... on Page {
+        modified
+      }
+    }
+  }
+`;

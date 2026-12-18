@@ -3,10 +3,13 @@ import Photo from "@/components/ui/Photo";
 import ArrowCircle from "@/components/ui/ArrowCircle";
 import styles from "./CallsToAction.module.css";
 import AdmissionsCard from "./AdmissionsCard";
+import { ADMISSIONS_URI } from "@/lib/i18n/siteLinks";
 
 export default function CallsToAction({ copy, language }) {
-  const admissionsHref = language === "en" ? "/en/studies" : "/nastava/upisi";
-  const trainingHref = language === "en" ? "/en/seafarer-education/training-center" : "/edukacija-pomoraca/trening-centar";
+  const admissionsHref = ADMISSIONS_URI[language] ?? ADMISSIONS_URI.hr;
+  // The section hub: the bento tile above already opens Trening centar.
+  // TODO: the English hub once it exists; /en/seafarer-education is a 404.
+  const trainingHref = "/edukacija-pomoraca";
 
   return (
     <section className={styles.ctaSection} aria-label={copy.ctaSectionLabel}>

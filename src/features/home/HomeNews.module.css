@@ -4,33 +4,11 @@
   padding-inline: var(--gutter);
 }
 
-.sectionLead {
-  max-width: 40ch;
-  color: var(--color-text-muted);
-  font-size: var(--fs-body-l);
-  line-height: 1.55;
-}
-
 .other {
   padding-block: var(--space-36) calc(var(--section-y) + var(--space-1));
 }
 
-.otherGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 56px;
-  align-items: start;
-}
-
-.otherAside {
-  position: sticky;
-  top: 112px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-6);
-}
-
+/* Heading and lead open the sticky aside (grid in HomeNewsRows). */
 .otherTitle {
   max-width: 10ch;
   color: var(--color-heading);
@@ -40,18 +18,11 @@
   letter-spacing: var(--ls-display);
 }
 
-.otherAside .sectionLead {
+.sectionLead {
+  max-width: 40ch;
+  color: var(--color-text-muted);
   font-size: var(--fs-body);
-}
-
-@media (max-width: 1080px) {
-  .otherGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .otherAside {
-    position: static;
-  }
+  line-height: 1.55;
 }
 
 @media (max-width: 720px) {

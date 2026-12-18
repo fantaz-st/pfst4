@@ -71,8 +71,10 @@
   gap: var(--space-6);
 }
 
+/* White, like the title: on-dark-strong falls under 4.5:1 on the
+   video's brightest frames even after the grade (see HERO_VIDEO). */
 .lead {
-  color: var(--color-text-on-dark-strong);
+  color: var(--color-surface);
   font-size: var(--fs-body-l);
   line-height: 1.55;
 }

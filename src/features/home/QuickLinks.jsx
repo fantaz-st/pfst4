@@ -8,6 +8,7 @@ import MyTimetableNote from "@/features/personal/MyTimetableNote";
 import TimetableMarquee from "./TimetableMarquee";
 import ConsultationsToday from "./ConsultationsToday";
 import { formatDate } from "@/lib/format";
+import { ADMISSIONS_URI } from "@/lib/i18n/siteLinks";
 
 export const QUICK_LINKS = {
   hr: [
@@ -16,20 +17,20 @@ export const QUICK_LINKS = {
       href: "/nastava/studiranje/raspored",
       icon: "clock",
       style: "large",
-      description: "Izmijenjeno: 14. 11. 2026.",
       imageSrc: "/images/sceduly-timetable.webp",
     },
     {
       title: "Upisi",
-      href: "/nastava/upisi",
+      href: ADMISSIONS_URI.hr,
       icon: "cap",
       style: "accent",
       tone: "accent",
       description: "Sve informacije o upisima — upisni rokovi, potrebni dokumenti i ostalo.",
       short: "Rokovi, dokumenti i sve o upisima",
     },
-    { title: "Ispitni rokovi", href: "/nastava/studiranje/ispitni-rokovi", icon: "exam", tone: "navy", description: "Izmijenjeno: 12. 11. 2026." },
-    { title: "Konzultacije", href: "/nastava/studiranje/konzultacije", icon: "chat", tone: "plava", description: "Izmijenjeno: 10. 11. 2026.", live: "consultations" },
+    // "Izmijenjeno: …" comes from the page's WordPress date (quickStats).
+    { title: "Ispitni rokovi", href: "/nastava/studiranje/ispitni-rokovi", icon: "exam", tone: "navy" },
+    { title: "Konzultacije", href: "/nastava/studiranje/konzultacije", icon: "chat", tone: "plava", live: "consultations" },
     { title: "Trening centar", href: "/edukacija-pomoraca/trening-centar", icon: "building", style: "image", tone: "photo", short: "Simulatori i tečajevi za pomorce" },
     { title: "Nastavnici i suradnici", href: "/fakultet/opcenito/ustroj/nastavnici-i-suradnici", icon: "users", tone: "modra", short: "Imenik i kontakti" },
     { title: "Natječaji", href: "/novosti?kategorija=natjecaji", icon: "doc", tone: "light", short: "Natječaji i javni pozivi", live: "tenders" },
@@ -53,16 +54,21 @@ export const QUICK_LINKS = {
   ],
 };
 
-function getQuickLinks(language) {
-  return QUICK_LINKS[language].map((link, index) => ({
-    ...link,
-    // description: copy.itemDescription,
-    className: index === 0 ? "large" : link.style,
-  }));
+const MODIFIED_LABEL = { hr: "Izmijenjeno", en: "Updated" };
+
+function getQuickLinks(language, modified = {}) {
+  return QUICK_LINKS[language].map((link, index) => {
+    const date = modified[link.href];
+    return {
+      ...link,
+      ...(date && { description: `${MODIFIED_LABEL[language] ?? MODIFIED_LABEL.hr}: ${formatDate(date, language)}` }),
+      className: index === 0 ? "large" : link.style,
+    };
+  });
 }
 
 export default function QuickLinks({ language, copy, marquee, stats = {} }) {
-  const links = getQuickLinks(language);
+  const links = getQuickLinks(language, stats.modified);
 
   return (
     <section className={styles.quick} aria-labelledby="home-quick-title">
@@ -117,7 +123,16 @@ export default function QuickLinks({ language, copy, marquee, stats = {} }) {
                     )}
                     <span className={styles.tileBody}>
                       <span className={styles.tileTitle}>{link.title}</span>
-                      {link.description && <span className={styles.tileDescription}>{link.description}</span>}
+                      {/* Same live details as the phone list (QuickList). */}
+                      {link.live === "tenders" && stats.latestTender ? (
+                        <span className={styles.tileDescription}>
+                          {language === "hr" ? "Najnoviji: " : "Latest: "}
+                          <span className="num">{formatDate(stats.latestTender, language)}</span>
+                        </span>
+                      ) : (
+                        (link.description ?? link.short) && <span className={styles.tileDescription}>{link.description ?? link.short}</span>
+                      )}
+                      {link.live === "consultations" && <ConsultationsToday counts={stats.consultationsByDay} className={styles.rowChip} />}
                       {index === 0 && language === "hr" && <MyTimetableNote className={`${styles.tileDescription} ${styles.myTimetable}`} prefix="Tvoj raspored:" />}
                     </span>
                   </>

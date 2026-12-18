@@ -13,13 +13,6 @@
   margin-bottom: var(--space-12);
 }
 
-.sectionHeadLeft {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-6);
-}
-
 .sectionTitle {
   max-width: 15ch;
   font-size: var(--fs-h2);
@@ -28,9 +21,17 @@
   letter-spacing: var(--ls-display);
 }
 
+/* Lead and "Svi studiji" share the right edge of the head. */
+.headAside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
 .sectionLead {
   max-width: 40ch;
-  color: var(--color-text-muted);
+  color: var(--color-text-on-dark);
   font-size: var(--fs-body-l);
   line-height: 1.55;
 }
@@ -50,8 +51,137 @@
   margin-bottom: var(--space-16);
 }
 
-.studies .sectionLead {
-  color: var(--color-text-on-dark);
+/* ---- Stacking cards (STYLEGUIDE §8): sticky top 104 + 20·i ---- */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* The list item is the sticky element (a sticky child would be held by
+   its own item); PageMotion scales it from the top edge. */
+.stackItem {
+  position: sticky;
+  top: calc(104px + 20px * var(--i));
+  transform-origin: 50% 0%;
+}
+
+.studyCard {
+  position: relative;
+  display: grid;
+  height: 540px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-6);
+  overflow: hidden;
+  padding: 14px;
+  border-radius: var(--r-block);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Each card a step lighter or bluer than the last, ending on plava. */
+.stackItem:nth-child(5n + 2) .studyCard {
+  background: var(--tint-modra-1);
+}
+
+.stackItem:nth-child(5n + 3) .studyCard {
+  background: var(--tint-plava-3);
+}
+
+.stackItem:nth-child(5n + 4) .studyCard {
+  background: var(--tint-modra-2);
+}
+
+/* Text on plava is always modra. */
+.studyCard.studyCardLast {
+  background: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.studyText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: 26px 18px 18px 22px;
+}
+
+.studyTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.studyNumber {
+  color: var(--color-text-muted-2);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+}
+
+.studyBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.studyTitle {
+  color: var(--color-heading);
+  font-size: var(--fs-h3);
+  line-height: 0.98;
+}
+
+.studyTitleLong {
+  font-size: var(--fs-title-l);
+  line-height: 1;
+}
+
+.studyDescription {
+  max-width: 40ch;
+  color: var(--color-text-muted-2);
+  font-size: var(--fs-body-l);
+  line-height: 1.5;
+}
+
+.studyCardLast :is(.studyNumber, .studyDescription, .studyTitle) {
+  color: var(--color-primary);
+}
+
+.studyMedia {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+.studyMedia img {
+  transition: transform 0.8s var(--ease-out);
+}
+
+.studyCard:is(:hover, :focus-visible) .studyMedia img {
+  transform: scale(1.04);
+}
+
+.studyDim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--color-primary);
+  opacity: 0;
+}
+
+@media (max-width: 1080px) {
+  .studyCard {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .studyMedia {
+    height: 260px;
+  }
 }
 
 @media (max-width: 720px) {
@@ -60,15 +190,53 @@
     margin-bottom: var(--space-8);
   }
 
-  .sectionHeadLeft {
-    gap: var(--space-4);
-  }
-
   .studiesBox {
     padding-block: var(--space-24);
   }
 
   .studiesHead {
     margin-bottom: var(--space-8);
+  }
+
+  /* Still sticky on phones, stacking under the floating nav. A fixed
+     height keeps each card's top edge visible in the stack. */
+  .stackItem {
+    top: calc(88px + 12px * var(--i));
+  }
+
+  .studyCard {
+    height: min(540px, calc(100svh - 150px));
+    grid-template-rows: minmax(0, 1fr) 190px;
+    padding: var(--space-3);
+  }
+
+  .studyText {
+    min-height: 0;
+    padding: var(--space-4);
+  }
+
+  .studyTitle {
+    font-size: var(--fs-title-l);
+    line-height: 1;
+  }
+
+  .studyTitleLong {
+    font-size: var(--fs-title-m);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  .studyDescription {
+    font-size: var(--fs-body);
+  }
+
+  .studyMedia {
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studyMedia img {
+    transition: none;
   }
 }

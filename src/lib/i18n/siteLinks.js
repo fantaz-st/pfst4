@@ -9,6 +9,15 @@
 // Confirmed from the live WordPress main menu.
 export const ENROLL_URL = "https://upisi.pfst.hr/";
 
+// "Upisi" information page ("Upiši se" above is the application system).
+// WordPress has no Upisi hub, so this is the undergraduate admissions page —
+// the one most homepage visitors are after.
+// TODO: no English pages exist in WordPress yet. Add `en` once the English
+// admissions page is published; until then every language falls back to hr.
+export const ADMISSIONS_URI = {
+  hr: "/fakultet/studentska-sluzba/upisi-prijediplomski-studij",
+};
+
 const LINKS = {
   hr: {
     utility: [
@@ -33,14 +42,15 @@ const LINKS = {
     footer: {
       address: ["Ruđera Boškovića 37", "21000 Split, Hrvatska"],
       contact: [
-        { label: "Telefon", href: "tel:+38521619399" }, // TODO: phone number
-        { label: "E-mail", href: "mailto:info@pfst.hr" }, // TODO: student office e-mail
+        // The value is the label: a "Telefon" link does nothing on a desktop.
+        { label: "+385 21 619 399", href: "tel:+38521619399" }, // TODO: confirm phone number
+        { label: "info@pfst.hr", href: "mailto:info@pfst.hr" }, // TODO: confirm student office e-mail
         { label: "Facebook", href: "https://www.facebook.com/pfst.hr" }, // TODO: Facebook page URL
       ],
       faculty: [
         { label: "O fakultetu", href: "/fakultet/opcenito" },
         { label: "Studiji", href: "/nastava/studiji" },
-        { label: "Upisi", href: "/nastava/upisi" },
+        { label: "Upisi", href: ADMISSIONS_URI.hr },
         { label: "Natječaji", href: "/novosti?kategorija=natjecaji" },
       ],
       students: [

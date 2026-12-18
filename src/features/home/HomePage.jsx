@@ -28,7 +28,6 @@ const COPY = {
     heroLead:
       "Visoko obrazovanje, znanstveno-istraživački rad i suradnja s pomorskim gospodarstvom. Više od 65 godina iskustva i aktivna uloga u međunarodnoj pomorskoj zajednici.",
     exploreStudies: "Istraži studije",
-    admissions: "Upisi",
     newLabel: "Novo",
     quickTitle: "Najposjećenije stranice",
     quickLead: "Raspored, ispitni rokovi, konzultacije i ostalo što studenti i nastavnici najčešće traže.",
@@ -45,60 +44,49 @@ const COPY = {
     // { pattern: "flags" } = signal-flag pill, hideOnMobile drops it ≤720px.
     // TODO: add the photos to public/images/ and fill in src.
     statement: [
-      "Za zapovjednim mostom",
+      "Na zapovjednom mostu",
       { src: "/images/statement/bridge.webp", alt: "zapovjedni most" },
-      " u strojarnici",
+      ", u strojarnici",
       { src: "/images/statement/engine room.webp", alt: "simulator" },
-      " ili u luci ",
+      " ili u luci",
       { src: "/images/statement/port.webp", alt: "studenti", hideOnMobile: true },
-      " naši studenti uče posao koji pokreće svjetsko more",
+      ", naši studenti uče posao koji pokreće svjetsku plovidbu",
       { pattern: "flags" },
       ".",
     ],
     about: "O fakultetu",
     studyTitle: "Studiji",
     studyLead: "Studiji usklađeni s međunarodnim pomorskim standardima.",
+    allStudies: "Svi studiji",
     studyPrograms: [
       {
         title: "Pomorska nautika",
-        abbr: "PN",
         href: "/nastava/studiji/prijediplomski-studiji/pomorska-nautika",
-        photo: "[FOTO: BRODSKI MOST]",
         description: "Za buduće časnike palube i zapovjednike broda - navigacija, upravljanje brodom i sigurnost plovidbe.",
         src: "/images/studies-banners/bridge.webp",
       },
       {
         title: "Brodostrojarstvo",
-        abbr: "BS",
         href: "/nastava/studiji/prijediplomski-studiji/brodostrojarstvo",
-        photo: "[FOTO: STROJARNICA]",
         description: "Za buduće časnike i upravitelje stroja - brodski pogonski sustavi, energetika i održavanje.",
         src: "/images/studies-banners/engine-room.webp",
       },
       {
         title: "Pomorske elektrotehničke i informatičke tehnologije",
-        abbr: "PEIT",
-        short: "Elektrotehnika i IT",
         href: "/nastava/studiji/prijediplomski-studiji/pomorske-elektrotehnicke-i-informaticke-tehnologije",
-        photo: "[FOTO: LABORATORIJ]",
         description: "Elektrotehnika, automatizacija i informacijski sustavi za suvremene brodove i luke.",
         src: "/images/studies-banners/electrical.webp",
       },
       {
         title: "Pomorski menadžment",
-        abbr: "PM",
         href: "/nastava/studiji/prijediplomski-studiji/pomorski-menadzment",
-        photo: "[FOTO: LUKA]",
         description: "Upravljanje lukama, brodarskim tvrtkama i logistikom - poslovna znanja za pomorsko gospodarstvo.",
         src: "/images/studies-banners/luka split PFST.webp",
       },
       {
         // TODO: confirm the page URI in WordPress.
         title: "Pomorske tehnologije jahta i marina",
-        abbr: "PTJM",
-        short: "Jahte i marine",
         href: "/nastava/studiji/prijediplomski-studiji/pomorske-tehnologije-jahta-i-marina",
-        photo: "[FOTO: MARINA]",
         description: "Za buduće zapovjednike jahti i stručnjake nautičkog turizma - rekreacijska plovidba, upravljanje marinama i mala brodogradnja.",
         src: "/images/studies-banners/marina.webp",
       },
@@ -107,6 +95,14 @@ const COPY = {
     otherLead: "Službene obavijesti, natječaji i najave događanja.",
     newsFilters: "Filtriraj novosti",
     all: "Sve",
+    // The main Obavijesti streams (design's news tabs), not whatever the
+    // latest posts happen to carry. Istaknuto lives in the slider above.
+    newsTabs: [
+      { slug: "sluzbeno", name: "Službeno" },
+      { slug: "najave", name: "Najave" },
+      { slug: "natjecaji", name: "Natječaji" },
+    ],
+    allInCategory: "Sve u kategoriji",
     emptyNews: "Trenutačno nema novosti.",
     showMore: "Prikaži još obavijesti",
     fewer: "Prikaži manje",
@@ -127,7 +123,6 @@ const COPY = {
     heroVideoPlay: "Play video",
     heroLead: "[FACULTY INTRODUCTION — TO BE PROVIDED]",
     exploreStudies: "Explore studies",
-    admissions: "Admissions",
     newLabel: "New",
     quickTitle: "Frequently visited pages",
     quickLead: "[QUICK ACCESS INTRODUCTION — TO BE PROVIDED]",
@@ -142,37 +137,29 @@ const COPY = {
     about: "About the Faculty",
     studyTitle: "Study programmes",
     studyLead: "Study programmes aligned with international maritime standards.",
+    allStudies: "All study programmes",
     studyPrograms: [
       {
         title: "Nautical Studies",
-        abbr: "NS",
         href: "/en/studies/undergraduate-studies/nautical-studies",
-        photo: "[PHOTO: SHIP BRIDGE]",
         description: "For future deck officers and masters – navigation, ship handling and safety at sea.",
         src: "/images/studies-banners/bridge.webp",
       },
       {
         title: "Marine Engineering",
-        abbr: "ME",
         href: "/en/studies/undergraduate-studies/marine-engineering",
-        photo: "[PHOTO: ENGINE ROOM]",
         description: "For future engineer officers and chief engineers – marine propulsion, energy systems and maintenance.",
         src: "/images/studies-banners/engine-room.webp",
       },
       {
         title: "Marine Electrical Engineering and Information Technologies",
-        abbr: "MEEIT",
-        short: "Electrical Engineering & IT",
         href: "/en/studies/undergraduate-studies/marine-electrical-engineering-and-information-technologies",
-        photo: "[PHOTO: LABORATORY]",
         description: "Electrical engineering, automation and information systems for modern ships and ports.",
         src: "/images/studies-banners/electrical.webp",
       },
       {
         title: "Maritime Management",
-        abbr: "MM",
         href: "/en/studies/undergraduate-studies/maritime-management",
-        photo: "[PHOTO: PORT]",
         description: "Managing ports, shipping companies and logistics – business skills for the maritime economy.",
         src: "/images/studies-banners/luka split PFST.webp",
       },
@@ -181,6 +168,7 @@ const COPY = {
     otherLead: "[ANNOUNCEMENTS INTRODUCTION — TO BE PROVIDED]",
     newsFilters: "Filter news",
     all: "All",
+    allInCategory: "All in",
     emptyNews: "There are no news items at this time.",
     showMore: "Show more news",
     fewer: "Show fewer",
@@ -233,9 +221,10 @@ export default async function HomePage({ language }) {
 
       <QuickLinks language={language} copy={copy} marquee={marquee} stats={quickStats} />
       <FeaturedNews copy={copy} language={language} posts={featuredPosts} featuredSlug={featuredSlug} />
-      <HomeNews copy={copy} language={language} posts={rowPosts} featuredSlug={featuredSlug} archiveThumbs={archiveThumbs} />
-      <StudyProgrammes copy={copy} language={language} />
+      {/* Reference order: who we are, then what to study, then the notices. */}
       <Statement copy={copy} language={language} />
+      <StudyProgrammes copy={copy} language={language} />
+      <HomeNews copy={copy} language={language} posts={rowPosts} featuredSlug={featuredSlug} archiveThumbs={archiveThumbs} />
       <CallsToAction copy={copy} language={language} />
     </SiteChrome>
   );

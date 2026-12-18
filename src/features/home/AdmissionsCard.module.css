@@ -2,7 +2,7 @@
   position: relative;
   display: flex;
   min-width: 0;
-  height: 600px;
+  min-height: 600px;
   flex-direction: column;
   padding: var(--space-10);
   overflow: hidden;
@@ -48,9 +48,16 @@
   line-height: 1.55;
 }
 
+/* Stacked under 1080: content sets the height, the compass stays a backdrop. */
+@media (max-width: 1080px) {
+  .card {
+    min-height: 440px;
+  }
+}
+
 @media (max-width: 720px) {
   .card {
-    height: 540px;
+    min-height: 480px;
     padding: 28px;
   }
 

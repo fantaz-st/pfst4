@@ -77,7 +77,7 @@ function FeaturedCard({ post, language, featuredSlug, fallbackLabel }) {
         <span>{category?.name ?? fallbackLabel}</span>
         <PostDate date={post.date} dateGmt={post.dateGmt} language={language} className="num" />
       </span>
-      <span className={styles.newsTitle}>{post.title}</span>
+      <h3 className={styles.newsTitle}>{post.title}</h3>
     </Link>
   );
 }

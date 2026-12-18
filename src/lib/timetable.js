@@ -1,6 +1,8 @@
 // Pure timetable helpers (no Sceduly access) — dates are "YYYY-MM-DD"
 // strings, handled in UTC so the server's own timezone never shifts a day.
 
+import { searchKey } from "@/lib/fold";
+
 // The hardcoded Raspored route (app/(hr)/nastava/studiranje/raspored).
 export const TIMETABLE_URI = "/nastava/studiranje/raspored";
 
@@ -74,4 +76,28 @@ export function buildWeek(events, monday, holidays) {
 
   // Mon–Fri always; Saturday and Sunday only when something is on.
   return days.filter((day) => day.index < 5 || day.events.length);
+}
+
+// Programme abbreviations for compact labels, matched on a folded fragment
+// of the Sceduly programme name.
+const PROGRAM_ABBR = [
+  ["nautik", "PN"],
+  ["brodostroj", "BS"],
+  ["elektrotehn", "PEIT"],
+  ["jaht", "PTJM"],
+  ["menadz", "PM"],
+];
+const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
+
+// "Pomorska nautika · 1. godina" → "PN · I."; "(diplomski)" becomes "dipl."
+// A name or year it doesn't know stays as it is.
+export function shortTimetableLabel(label) {
+  if (typeof label !== "string") return label;
+  const [program, year] = label.split(" · ");
+  const key = searchKey(program);
+  const abbr = PROGRAM_ABBR.find(([fragment]) => key.includes(fragment))?.[1];
+  const shortProgram = abbr ? `${abbr}${/diplomski/i.test(program) ? " dipl." : ""}` : program;
+  const n = Number(year?.match(/^(\d+)\. godina$/)?.[1]);
+  const shortYear = ROMAN[n - 1] ? `${ROMAN[n - 1]}.` : year;
+  return [shortProgram, shortYear].filter(Boolean).join(" · ");
 }

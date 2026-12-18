@@ -1,19 +1,12 @@
 /* Fills the whole tile behind its content (the tile sets isolation, so
-   z-index -1 stays above the tile background). The fade at the bottom
-   keeps the title readable. */
+   z-index -1 stays above the tile background). No fade: the title sits on
+   its own white panel (QuickLinks .tileTimetable .tileBody). */
 .marquee {
   position: absolute;
   z-index: -1;
   inset: 0;
   overflow: hidden;
   perspective: 1400px;
-}
-
-.marquee::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, var(--color-surface) 22%, transparent 60%);
 }
 
 .wall {
